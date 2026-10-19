@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}">
+    <meta name="theme-color" content="#0A0908">
+
+    <!-- Language alternates -->
+    <link rel="canonical" href="{{canonical}}">
+    <link rel="alternate" hreflang="en" href="{{urlEn}}">
+    <link rel="alternate" hreflang="es" href="{{urlEs}}">
+    <link rel="alternate" hreflang="x-default" href="{{urlEn}}">
+
+    <!-- Link previews -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Pablo Interiano">
+    <meta property="og:title" content="{{title}}">
+    <meta property="og:description" content="{{ogDescription}}">
+    <meta property="og:url" content="{{canonical}}">
+    <meta property="og:image" content="{{siteUrl}}img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="{{ogLocale}}">
+    <meta property="og:locale:alternate" content="{{ogLocaleAlt}}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{title}}">
+    <meta name="twitter:description" content="{{ogDescription}}">
+    <meta name="twitter:image" content="{{siteUrl}}img/og.png">
+
+    <link rel="icon" href="{{root}}favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{{root}}img/apple-touch-icon.png">
+
+    <!-- Runs before first paint: applies the saved theme and the preferred language. -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            try {
+                root.dataset.theme = localStorage.getItem("portfolio-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+                var stored = localStorage.getItem("portfolio-language");
+                var preferred = stored || ((navigator.language || "").slice(0, 2) === "es" ? "es" : "en");
+                if (preferred !== root.lang && (stored || root.lang === "en")) {
+                    location.replace((preferred === "es" ? "es/" : "../") + location.hash);
+                }
+            } catch (error) { /* storage can be unavailable; the default page still works */ }
+        })();
+    </script>
+
+    <!-- Self-hosted fonts -->
+    <link rel="preload" href="{{root}}fonts/instrument-sans-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{root}}fonts/jetbrains-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{root}}css/fonts.css">
+    <link rel="stylesheet" href="{{root}}css/style.css">
+
+    <script type="application/ld+json">{{personJsonLd}}</script>
+    <script type="application/json" id="i18n-data">{{i18nJson}}</script>
+    <script defer src="{{root}}js/i18n.js"></script>
+    <script defer src="{{root}}js/navigation.js"></script>
+    <script defer src="{{root}}js/dialogs.js"></script>
+    <script defer src="{{root}}js/motion.js"></script>
+    <script defer src="{{root}}js/main.js"></script>
+</head>
+<body>
+    <span class="scroll-sentinel" aria-hidden="true"></span>
+    <a href="#main-content" class="skip-link">{{skipLink}}</a>
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <!-- ==========================================================================
+       NAVBAR
+       ========================================================================== -->
+    <header class="navbar" id="navbar">
+        <div class="container navbar-inner">
+            <!-- PERSONAL DATA: Logo -->
+            <a href="#hero" class="brand-logo" aria-label="Pablo Interiano Portfolio Home">
+                PI<span class="text-accent-dot">.</span>
+            </a>
+
+            <nav aria-label="{{aria_mainNavigation}}">
+                <ul class="nav-links">
+                    <li><a href="#work" class="nav-link">{{navWork}}</a></li>
+                    <li><a href="#process" class="nav-link">{{navProcess}}</a></li>
+                    <li><a href="#experience" class="nav-link">{{navExperience}}</a></li>
+                    <li><a href="#technologies" class="nav-link">{{navTechnologies}}</a></li>
+                    <li><a href="#about" class="nav-link">{{navAbout}}</a></li>
+                    <li><a href="#contact" class="nav-link">{{navContact}}</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="palette-trigger" id="palette-trigger" aria-haspopup="dialog" aria-label="{{aria_paletteOpen}}"><kbd>Ctrl K</kbd></button>
+                <a class="lang-switch" href="{{altHref}}" hreflang="{{altLang}}" lang="{{altLang}}" data-lang="{{altLang}}" aria-label="{{switchLanguage}}" title="{{switchLanguage}}">{{altLabel}}</a>
+                <!-- Theme Switcher Button -->
+                <button class="theme-toggle" id="theme-toggle" aria-label="{{aria_themeToggle}}">
+                    <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
+                    <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+
+                <!--cv:start-->
+                <a href="{{cvHref}}" class="btn btn-secondary nav-cv" download data-cv aria-label="{{cvAria}}">{{cvLabel}}</a>
+                <!--cv:end-->
+                <a href="https://www.linkedin.com/in/pablo-interiano-6775442a5" class="btn btn-secondary nav-linkedin" target="_blank" rel="noopener">LinkedIn ↗</a>
+
+                <button class="menu-toggle" id="menu-toggle" aria-label="{{aria_menuToggle}}" aria-expanded="false">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobile-nav" aria-hidden="true" inert>
+        <ul class="mobile-nav-links">
+            <li><a href="#work" class="mobile-nav-link">{{navWork}}</a></li>
+            <li><a href="#process" class="mobile-nav-link">{{navProcess}}</a></li>
+            <li><a href="#experience" class="mobile-nav-link">{{navExperience}}</a></li>
+            <li><a href="#technologies" class="mobile-nav-link">{{navTechnologies}}</a></li>
+            <li><a href="#about" class="mobile-nav-link">{{navAbout}}</a></li>
+            <li><a href="#contact" class="mobile-nav-link">{{navContact}}</a></li>
+        </ul>
+        <div class="mobile-nav-actions">
+            <!--cv:start-->
+            <a href="{{cvHref}}" class="btn btn-secondary" download>{{cvLabel}}</a>
+            <!--cv:end-->
+            <a href="mailto:{{emailAddress}}" class="btn btn-primary">{{emailMe}}</a>
+        </div>
+    </div>
+
+    <main id="main-content">
+        <!-- ==========================================================================
+           01. HERO SECTION
+           ========================================================================== -->
+        <!-- PERSONAL DATA: Hero Section -->
+        <section class="hero" id="hero">
+            <svg class="art-layer hero-art" viewBox="0 0 1440 900" aria-hidden="true">
+                <path class="art-line art-line--wine" d="M-40 640C270 420 420 860 760 570S1160 210 1490 380"></path>
+                <path class="art-line art-line--taupe" d="M80 150C340 80 410 330 670 250S1090 80 1390 170"></path>
+                <circle class="art-ring art-ring--brass" cx="1120" cy="260" r="150"></circle>
+                <path class="art-arc art-line--wine" d="M1070 260a50 50 0 0 1 100 0"></path>
+                <circle class="art-node art-node--wine" cx="760" cy="570" r="5"></circle>
+                <circle class="art-node art-node--brass" cx="1120" cy="410" r="4"></circle>
+                <text class="art-coordinate" x="90" y="145">14° 04' N / TEGUCIGALPA, HN</text>
+            </svg>
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="status-dot"></span>
+                        <span>{{heroBadge}}</span>
+                    </div>
+                    <h1 class="hero-title">
+                        PABLO<br>INTERIANO<span class="text-accent-dot">.</span>
+                    </h1>
+                    <p class="hero-headline">
+                        <span>{{heroHeadline}}</span>
+                    </p>
+                    <p class="hero-subline">
+                        Laravel · Angular · Node.js · SQL
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#work" class="btn btn-primary">{{viewWork}}</a>
+                        <!--cv:start-->
+                        <a href="{{cvHref}}" class="btn btn-secondary" download aria-label="{{cvAria}}">{{cvLabel}}</a>
+                        <!--cv:end-->
+                        <a href="https://www.linkedin.com/in/pablo-interiano-6775442a5" class="btn btn-secondary" target="_blank" rel="noopener">LinkedIn ↗</a>
+                    </div>
+                </div>
+
+                <figure class="hero-figure" id="hero-figure">
+                    <div class="figure-frame">
+                        <img src="{{root}}img/profile.jpg" alt="Pablo Interiano" width="560" height="747" decoding="async" onerror="this.closest('.hero-figure').classList.add('is-empty')">
+                    </div>
+                    <figcaption class="figure-caption">
+                        <span class="figure-ruler" aria-hidden="true"></span>
+                        <span class="figure-row"><span>FIG. 01 — PABLO INTERIANO</span><span>1:1</span></span>
+                        <span class="figure-row"><span>14° 04′ N · 87° 12′ W</span><span>TEGUCIGALPA, HN</span></span>
+                    </figcaption>
+                </figure>
+            </div>
+
+            <div class="scroll-indicator">
+                <span>{{scroll}}</span>
+                <svg class="scroll-arrow" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"></path></svg>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           02. SELECTED WORK
+           ========================================================================== -->
+        <!-- PERSONAL DATA: Projects -->
+        <section class="section" id="work">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">{{workLabel}}</span>
+                    <h2 class="section-title"><span>{{workTitle}}</span><span class="text-accent-dot">.</span></h2>
+                </div>
+
+                <div class="projects-stack">
+                    <!-- FEATURED PROJECT 01 -->
+                    <article class="project-card project-card--one">
+                        <span class="project-ghost" aria-hidden="true">01</span>
+                        <svg class="art-layer project-art project-art--one" viewBox="0 0 800 600" aria-hidden="true">
+                            <circle class="art-ring art-ring--light" cx="560" cy="280" r="210"></circle>
+                            <path class="art-line art-line--light" d="M80 400H710M560 70V510"></path>
+                            <path class="art-arc art-line--brass" d="M405 280a155 155 0 0 1 310 0"></path>
+                            <circle class="art-node art-node--brass" cx="715" cy="280" r="7"></circle>
+                        </svg>
+                        <div class="project-info">
+                            <div class="project-meta">
+                                <span class="project-number">01</span>
+                                <span>/ 2026</span>
+                                <span>{{projectOneMeta}}</span>
+                            </div>
+                            <h3 class="project-title">{{projectOneTitle}}</h3>
+                            <p class="project-description">{{projectOneDescription}}</p>
+                            <button class="btn btn-secondary open-modal" data-project="01">{{caseStudy}}</button>
+                        </div>
+                        <aside class="plate" aria-label="Project 01 sheet">
+                            <div class="plate-head"><span><span>{{plateSheet}}</span> 01</span><span>REV. 2026</span></div>
+                            <dl class="plate-spec">
+                                <div><dt>{{plateStack}}</dt><dd>Laravel · Livewire · JavaScript · SQL</dd></div>
+                                <div><dt>{{plateRole}}</dt><dd>{{plateRoleOne}}</dd></div>
+                                <div><dt>{{plateStatus}}</dt><dd>{{statusInternal}}</dd></div>
+                            </dl>
+                            <p class="plate-fact"><span>{{plateFactLabel}}</span><span>{{plateFactOne}}</span></p>
+                        </aside>
+                    </article>
+
+                    <!-- PROJECTS 02–04: compact expandable index -->
+                    <div class="project-index">
+                        <p class="rows-label"><span>{{moreProjects}}</span> / 03</p>
+                        <details class="project-row" name="projects">
+                            <summary>
+                                <span class="row-num">02</span>
+                                <span class="row-title">{{projectTwoTitle}}</span>
+                                <span class="row-stack">Angular · Node.js · SQL Server</span>
+                                <span class="row-year">2025–2026</span>
+                                <span class="row-toggle" aria-hidden="true"></span>
+                            </summary>
+                            <div class="row-body">
+                                <div class="row-info">
+                                    <p class="project-description">{{projectTwoDescription}}</p>
+                                    <button class="btn btn-secondary open-modal" data-project="02">{{caseStudy}}</button>
+                                </div>
+                                <aside class="plate" aria-label="Project 02 sheet">
+                            <div class="plate-head"><span><span>{{plateSheet}}</span> 02</span><span>REV. 2025–26</span></div>
+                            <dl class="plate-spec">
+                                <div><dt>{{plateStack}}</dt><dd>Angular · Node.js · Express · SQL Server</dd></div>
+                                <div><dt>{{plateRole}}</dt><dd>{{plateRoleTwo}}</dd></div>
+                                <div><dt>{{plateStatus}}</dt><dd>{{statusInstitutional}}</dd></div>
+                            </dl>
+                            <p class="plate-fact"><span>{{plateFactLabel}}</span><span>{{plateFactTwo}}</span></p>
+                        </aside>
+                            </div>
+                        </details>
+                        <details class="project-row" name="projects">
+                            <summary>
+                                <span class="row-num">03</span>
+                                <span class="row-title">{{projectThreeTitle}}</span>
+                                <span class="row-stack">Next.js · React</span>
+                                <span class="row-year">2025</span>
+                                <span class="row-toggle" aria-hidden="true"></span>
+                            </summary>
+                            <div class="row-body">
+                                <div class="row-info">
+                                    <p class="project-description">{{projectThreeDescription}}</p>
+                                    <button class="btn btn-secondary open-modal" data-project="03">{{caseStudy}}</button>
+                                </div>
+                                <aside class="plate" aria-label="Project 03 sheet">
+                            <div class="plate-head"><span><span>{{plateSheet}}</span> 03</span><span>REV. 2025</span></div>
+                            <dl class="plate-spec">
+                                <div><dt>{{plateStack}}</dt><dd>Next.js · React · Responsive UI</dd></div>
+                                <div><dt>{{plateRole}}</dt><dd>{{plateRoleThree}}</dd></div>
+                                <div><dt>{{plateStatus}}</dt><dd>{{statusProduction}}</dd></div>
+                            </dl>
+                            <p class="plate-fact"><span>{{plateFactLabel}}</span><span>{{plateFactThree}}</span></p>
+                        </aside>
+                            </div>
+                        </details>
+                        <details class="project-row" name="projects">
+                            <summary>
+                                <span class="row-num">04</span>
+                                <span class="row-title">{{projectFourTitle}}</span>
+                                <span class="row-stack">Django · Python · SQL</span>
+                                <span class="row-year">2026</span>
+                                <span class="row-toggle" aria-hidden="true"></span>
+                            </summary>
+                            <div class="row-body">
+                                <div class="row-info">
+                                    <p class="project-description">{{projectFourDescription}}</p>
+                                    <button class="btn btn-secondary open-modal" data-project="04">{{caseStudy}}</button>
+                                </div>
+                                <aside class="plate" aria-label="Project 04 sheet">
+                            <div class="plate-head"><span><span>{{plateSheet}}</span> 04</span><span>REV. 2026</span></div>
+                            <dl class="plate-spec">
+                                <div><dt>{{plateStack}}</dt><dd>Django · Python · SQL</dd></div>
+                                <div><dt>{{plateRole}}</dt><dd>{{plateRoleFour}}</dd></div>
+                                <div><dt>{{plateStatus}}</dt><dd>{{statusInternal}}</dd></div>
+                            </dl>
+                            <p class="plate-fact"><span>{{plateFactLabel}}</span><span>{{plateFactFour}}</span></p>
+                        </aside>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           03. HOW I BUILD
+           ========================================================================== -->
+        <section class="section" id="process">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">{{processLabel}}</span>
+                    <h2 class="section-title"><span>{{processTitle}}</span><span class="text-accent-dot">.</span></h2>
+                </div>
+
+                <div class="process-grid">
+                    <div class="process-card">
+                        <span class="process-num">01</span>
+                        <h3 class="process-title">{{processUnderstand}}</h3>
+                        <p class="process-desc">{{processUnderstandDescription}}</p>
+                    </div>
+                    <div class="process-card">
+                        <span class="process-num">02</span>
+                        <h3 class="process-title">{{processBuild}}</h3>
+                        <p class="process-desc">{{processBuildDescription}}</p>
+                    </div>
+                    <div class="process-card">
+                        <span class="process-num">03</span>
+                        <h3 class="process-title">{{processIterate}}</h3>
+                        <p class="process-desc">{{processIterateDescription}}</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           04. EXPERIENCE
+           ========================================================================== -->
+        <!-- PERSONAL DATA: Experience Timeline -->
+        <section class="section" id="experience">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">{{experienceLabel}}</span>
+                    <h2 class="section-title"><span>{{experienceTitle}}</span><span class="text-accent-dot">.</span></h2>
+                </div>
+
+                <div class="timeline">
+                    <!-- Item 1 -->
+                    <div class="timeline-item">
+                        <div class="timeline-year">2026</div>
+                        <div class="timeline-content">
+                            <h3 class="timeline-role">{{coveloRole}}</h3>
+                            <div class="timeline-company">{{coveloCompany}}</div>
+                            <ul class="timeline-bullets">
+                                <li>{{coveloOne}}</li>
+                                <li>{{coveloTwo}}</li>
+                                <li>{{coveloThree}}</li>
+                                <li>{{coveloFour}}</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="timeline-item">
+                        <div class="timeline-year">2025</div>
+                        <div class="timeline-content">
+                            <h3 class="timeline-role">{{sicihtRole}}</h3>
+                            <div class="timeline-company">{{sicihtCompany}}</div>
+                            <ul class="timeline-bullets">
+                                <li>{{sicihtOne}}</li>
+                                <li>{{sicihtTwo}}</li>
+                                <li>{{sicihtThree}}</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="timeline-item">
+                        <div class="timeline-year">2025</div>
+                        <div class="timeline-content">
+                            <h3 class="timeline-role">{{unahRole}}</h3>
+                            <div class="timeline-company">{{unahCompany}}</div>
+                            <ul class="timeline-bullets">
+                                <li>{{unahOne}}</li>
+                                <li>{{unahTwo}}</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           05. TECHNOLOGIES
+           ========================================================================== -->
+        <!-- PERSONAL DATA: Technologies -->
+        <section class="section" id="technologies">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">{{technologiesLabel}}</span>
+                    <h2 class="section-title"><span>{{technologiesTitle}}</span><span class="text-accent-dot">.</span></h2>
+                </div>
+                <svg class="art-layer tech-art" viewBox="0 0 600 460" aria-hidden="true">
+                    <path class="art-line art-line--wine" d="M40 330C140 220 210 410 315 300S450 180 560 250"></path>
+                    <path class="art-line art-line--brass" d="M40 100H560M40 150H560M40 200H560"></path>
+                    <circle class="art-node art-node--sage" cx="315" cy="300" r="8"></circle>
+                    <circle class="art-node art-node--brass" cx="450" cy="180" r="5"></circle>
+                    <text class="art-coordinate" x="42" y="80">{{toolchainMap}}</text>
+                </svg>
+
+                <p class="tech-legend" aria-hidden="true">
+                    <span class="lv lv--prod"><i></i><span>{{legendProd}}</span></span>
+                    <span class="lv lv--study"><i></i><span>{{legendStudy}}</span></span>
+                </p>
+
+                <div class="tech-grid">
+                    <div>
+                        <h3 class="tech-category-title">Frontend</h3>
+                        <ul class="tech-list">
+                            <li class="tech-item" data-level="prod"><span class="tech-name">Angular</span><span class="tech-level"><span>{{levelProd}}</span></span></li>
+                            <li class="tech-item" data-level="prod"><span class="tech-name">React / Next.js</span><span class="tech-level"><span>{{levelProd}}</span></span></li>
+                            <li class="tech-item" data-level="prod"><span class="tech-name">JavaScript / TypeScript</span><span class="tech-level"><span>{{levelProd}}</span></span></li>
+                            <li class="tech-item" data-level="prod"><span class="tech-name">HTML5 / CSS3</span><span class="tech-level"><span>{{levelProd}}</span></span></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="tech-category-title">Backend</h3>
+                        <ul class="tech-list">
+                            <li class="tech-item" data-level="prod"><span class="tech-name">Laravel / Livewire / PHP</span><span class="tech-level"><span>{{levelProd}}</span></span></li>
+                            <li class="tech-item" data-level="prod"><span class="tech-name">Node.js / Express</span><span class="tech-level"><span>{{levelProd}}</span></span></li>
+                            <li class="tech-item" data-level="prod"><span class="tech-name">Django / Python</span><span class="tech-level"><span>{{levelProd}}</span></span></li>
+                            <li class="tech-item" data-level="prod"><span class="tech-name">REST APIs</span><span class="tech-level"><span>{{levelProd}}</span></span></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="tech-category-title">{{dataCategory}}</h3>
+                        <ul class="tech-list">
+                            <li class="tech-item" data-level="prod"><span class="tech-name">SQL Server</span><span class="tech-level"><span>{{levelProd}}</span></span></li>
+                            <li class="tech-item" data-level="prod"><span class="tech-name"><span>{{storedProcedures}}</span></span><span class="tech-level"><span>{{levelProd}}</span></span></li>
+                            <li class="tech-item" data-level="study"><span class="tech-name">MySQL</span><span class="tech-level"><span>{{levelStudy}}</span></span></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="tech-category-title">{{toolsCategory}}</h3>
+                        <ul class="tech-list">
+                            <li class="tech-item" data-level="prod"><span class="tech-name">Git / GitLab</span><span class="tech-level"><span>{{levelProd}}</span></span></li>
+                            <li class="tech-item" data-level="study"><span class="tech-name">Docker</span><span class="tech-level"><span>{{levelStudy}}</span></span></li>
+                            <li class="tech-item" data-level="study"><span class="tech-name">Linux / Bash</span><span class="tech-level"><span>{{levelStudy}}</span></span></li>
+                            <li class="tech-item" data-level="study"><span class="tech-name">Scrum</span><span class="tech-level"><span>{{levelStudy}}</span></span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           06. ABOUT
+           ========================================================================== -->
+        <!-- PERSONAL DATA: About -->
+        <section class="section" id="about">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">{{aboutLabel}}</span>
+                    <h2 class="section-title"><span>{{aboutTitle}}</span><span class="text-accent-dot">.</span></h2>
+                </div>
+                <svg class="art-layer about-art" viewBox="0 0 650 620" aria-hidden="true">
+                    <path class="art-shape art-shape--wine" d="M150 110C260 15 490 80 500 230S375 420 470 530 210 650 120 480 45 200 150 110Z"></path>
+                    <path class="art-line art-line--sage" d="M110 430C220 300 310 560 500 330"></path>
+                    <circle class="art-ring art-ring--brass" cx="410" cy="210" r="94"></circle>
+                    <circle class="art-node art-node--brass" cx="500" cy="330" r="7"></circle>
+                </svg>
+
+                <div class="about-layout">
+                    <div>
+                        <p class="about-text">{{aboutText}}</p>
+
+                        <div class="about-meta-grid">
+                            <div>
+                                <div class="meta-label">{{basedIn}}</div>
+                                <div class="meta-value">Tegucigalpa, Honduras</div>
+                            </div>
+                            <div>
+                                <div class="meta-label">{{languages}}</div>
+                                <div class="meta-value">{{spokenLanguages}}</div>
+                            </div>
+                            <div>
+                                <div class="meta-label">{{focus}}</div>
+                                <div class="meta-value">{{focusValue}}</div>
+                            </div>
+                            <div>
+                                <div class="meta-label">{{status}}</div>
+                                <div class="meta-value">{{statusValue}}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="off-keyboard-title">{{educationTitle}}</h3>
+                        <div class="off-keyboard-cards">
+                            <div class="interest-card">
+                                <span class="interest-name">{{unahEducation}}</span>
+                                <span class="interest-detail">{{unahDate}}</span>
+                            </div>
+                            <div class="interest-card">
+                                <span class="interest-name">{{frontEndCertification}}</span>
+                                <span class="interest-detail">CADERH · 2022 – 2023</span>
+                            </div>
+                            <div class="interest-card">
+                                <span class="interest-name">Metropolitan School</span>
+                                <span class="interest-detail">{{bilingualProgram}}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           07. CONTACT / FOOTER
+           ========================================================================== -->
+        <!-- PERSONAL DATA: Contact Footer -->
+        <section class="section contact-section" id="contact">
+            <div class="container">
+                <svg class="art-layer contact-art" viewBox="0 0 1300 850" aria-hidden="true">
+                    <circle class="art-shape art-shape--wine" cx="1060" cy="260" r="240"></circle>
+                    <circle class="art-ring art-ring--brass" cx="1060" cy="260" r="310"></circle>
+                    <path class="art-line art-line--sage" d="M630 660H1220"></path>
+                    <circle class="art-node art-node--wine" cx="1220" cy="660" r="8"></circle>
+                    <text class="art-pi" x="975" y="330">PI.</text>
+                </svg>
+                <span class="section-label">{{contactLabel}}</span>
+                <h2 class="contact-heading">
+                    <span class="contact-word">{{contactLineOne}}</span>
+                    <span class="contact-word">{{contactLineTwo}}</span>
+                    <span class="contact-word contact-word--accent"><span>{{contactLineThree}}</span><span class="brand-dot">.</span></span>
+                </h2>
+                <p class="contact-sub">{{contactSub}}</p>
+
+                <div class="contact-links">
+                    <a href="mailto:{{emailAddress}}"><span>{{email}}</span> <span>{{emailAddress}} ↗</span></a>
+                    <a href="tel:+50498338468"><span>{{phone}}</span> <span>+504 9833-8468 ↗</span></a>
+                    <a href="https://www.linkedin.com/in/pablo-interiano-6775442a5" target="_blank" rel="noopener">LinkedIn <span>{{connect}}</span></a>
+                    <a href="https://github.com/Interiano17" target="_blank" rel="noopener">GitHub <span>{{viewCode}}</span></a>
+                </div>
+
+                <button class="btn btn-secondary copy-email" id="copy-email" type="button" data-email="{{emailAddress}}" data-label="{{copyEmail}}">{{copyEmail}}</button>
+
+                <div class="footer-bottom">
+                    <div>{{copyright}}</div>
+                    <div class="footer-hint"><kbd>/</kbd> <span>{{paletteFooter}}</span></div>
+                    <div>{{builtWith}}</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Lightbox -->
+    <dialog class="modal" id="modal" aria-labelledby="modal-title">
+        <div class="modal-container">
+            <button class="modal-close" id="modal-close" aria-label="{{aria_closeModal}}">✕</button>
+            <h3 class="project-title" id="modal-title">{{caseStudyOverview}}</h3>
+            <div class="case" data-case="01" hidden="">
+                <p class="case-kicker">{{caseKickerOne}}</p>
+                <ol class="flow">
+                    <li><span>{{flowOne1}}</span></li>
+                    <li><span>{{flowOne2}}</span></li>
+                    <li><span>{{flowOne3}}</span></li>
+                    <li><span>{{flowOne4}}</span></li>
+                    <li><span>{{flowOne5}}</span></li>
+                    <li><span>{{flowOne6}}</span></li>
+                </ol>
+                <p class="case-note">{{caseNoteOne}}</p>
+                <p class="case-kicker case-kicker--scope">{{caseScopeLabel}}</p>
+                <ul class="case-scope">
+                    <li>{{caseScopeOne1}}</li>
+                    <li>{{caseScopeOne2}}</li>
+                    <li>{{caseScopeOne3}}</li>
+                </ul>
+            </div>
+            <div class="case" data-case="02" hidden="">
+                <p class="case-kicker">{{caseKickerTwo}}</p>
+                <ol class="flow">
+                    <li><span>{{flowTwo1}}</span></li>
+                    <li><span>{{flowTwo2}}</span></li>
+                    <li><span>{{flowTwo3}}</span></li>
+                    <li><span>{{flowTwo4}}</span></li>
+                    <li><span>{{flowTwo5}}</span></li>
+                </ol>
+                <p class="case-note">{{caseNoteTwo}}</p>
+                <p class="case-kicker case-kicker--scope">{{caseScopeLabel}}</p>
+                <ul class="case-scope">
+                    <li>{{caseScopeTwo1}}</li>
+                    <li>{{caseScopeTwo2}}</li>
+                    <li>{{caseScopeTwo3}}</li>
+                </ul>
+            </div>
+            <div class="case" data-case="03" hidden="">
+                <p class="case-kicker">{{caseKickerThree}}</p>
+                <ol class="flow">
+                    <li><span>{{flowThree1}}</span></li>
+                    <li><span>{{flowThree2}}</span></li>
+                    <li><span>{{flowThree3}}</span></li>
+                    <li><span>{{flowThree4}}</span></li>
+                </ol>
+                <p class="case-note">{{caseNoteThree}}</p>
+                <p class="case-kicker case-kicker--scope">{{caseScopeLabel}}</p>
+                <ul class="case-scope">
+                    <li>{{caseScopeThree1}}</li>
+                    <li>{{caseScopeThree2}}</li>
+                </ul>
+            </div>
+            <div class="case" data-case="04" hidden="">
+                <p class="case-kicker">{{caseKickerFour}}</p>
+                <ol class="flow">
+                    <li><span>{{flowFour1}}</span></li>
+                    <li><span>{{flowFour2}}</span></li>
+                    <li><span>{{flowFour3}}</span></li>
+                    <li><span>{{flowFour4}}</span></li>
+                </ol>
+                <p class="case-note">{{caseNoteFour}}</p>
+                <p class="case-kicker case-kicker--scope">{{caseScopeLabel}}</p>
+                <ul class="case-scope">
+                    <li>{{caseScopeFour1}}</li>
+                    <li>{{caseScopeFour2}}</li>
+                </ul>
+            </div>
+            <p class="case-ask" id="modal-body">{{caseAsk}}</p>
+        </div>
+    </dialog>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

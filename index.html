@@ -3,26 +3,67 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- PERSONAL DATA: SEO Meta Tags -->
     <title>Pablo Interiano — Junior Software Developer</title>
     <meta name="description" content="Portfolio of Pablo Interiano, a Junior Software Developer focused on full-stack web development, reliable business workflows, and responsive interfaces.">
     <meta name="theme-color" content="#0A0908">
+
+    <!-- Language alternates -->
+    <link rel="canonical" href="https://interiano17.github.io/portfolio/">
+    <link rel="alternate" hreflang="en" href="https://interiano17.github.io/portfolio/">
+    <link rel="alternate" hreflang="es" href="https://interiano17.github.io/portfolio/es/">
+    <link rel="alternate" hreflang="x-default" href="https://interiano17.github.io/portfolio/">
+
+    <!-- Link previews -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Pablo Interiano">
     <meta property="og:title" content="Pablo Interiano — Junior Software Developer">
     <meta property="og:description" content="Full-stack web development with Laravel, Angular, Node.js, PHP, and SQL.">
-    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://interiano17.github.io/portfolio/">
+    <meta property="og:image" content="https://interiano17.github.io/portfolio/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="es_LA">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Pablo Interiano — Junior Software Developer">
+    <meta name="twitter:description" content="Full-stack web development with Laravel, Angular, Node.js, PHP, and SQL.">
+    <meta name="twitter:image" content="https://interiano17.github.io/portfolio/img/og.png">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 
-    <!-- Anime.js CDN -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <!-- Runs before first paint: applies the saved theme and the preferred language. -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            try {
+                root.dataset.theme = localStorage.getItem("portfolio-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+                var stored = localStorage.getItem("portfolio-language");
+                var preferred = stored || ((navigator.language || "").slice(0, 2) === "es" ? "es" : "en");
+                if (preferred !== root.lang && (stored || root.lang === "en")) {
+                    location.replace((preferred === "es" ? "es/" : "../") + location.hash);
+                }
+            } catch (error) { /* storage can be unavailable; the default page still works */ }
+        })();
+    </script>
 
+    <!-- Self-hosted fonts -->
+    <link rel="preload" href="fonts/instrument-sans-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/jetbrains-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/fonts.css">
     <link rel="stylesheet" href="css/style.css">
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Pablo Interiano","jobTitle":"Junior Software Developer","url":"https://interiano17.github.io/portfolio/","sameAs":["https://www.linkedin.com/in/pablo-interiano-6775442a5","https://github.com/Interiano17"],"address":{"@type":"PostalAddress","addressLocality":"Tegucigalpa","addressCountry":"HN"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Universidad Nacional Autónoma de Honduras"},"knowsAbout":["Laravel","Livewire","Angular","Node.js","Django","PHP","SQL Server","MySQL","REST APIs"]}</script>
+    <script type="application/json" id="i18n-data">{"paletteLabel":"Quick navigation","palettePlaceholder":"Jump to a section or run an action…","paletteEmpty":"No matches","paletteKey1":"↑↓ navigate","paletteKey2":"↵ select","paletteKey3":"esc close","groupGo":"GO TO","groupActions":"ACTIONS","cmdTheme":"Toggle light / dark theme","cmdLanguage":"Switch language to Español","cmdCopyEmail":"Copy email address","cmdCv":"Download CV (PDF)","cmdLinkedin":"Open LinkedIn","cmdGithub":"Open GitHub","emailCopied":"Email copied to clipboard","copied":"Copied ✓"}</script>
+    <script defer src="js/i18n.js"></script>
+    <script defer src="js/navigation.js"></script>
+    <script defer src="js/dialogs.js"></script>
+    <script defer src="js/motion.js"></script>
+    <script defer src="js/main.js"></script>
 </head>
 <body>
-    <a href="#main-content" class="skip-link" data-i18n="skipLink">Skip to main content</a>
+    <span class="scroll-sentinel" aria-hidden="true"></span>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
     <div class="bg-grid" aria-hidden="true"></div>
 
     <!-- ==========================================================================
@@ -35,51 +76,48 @@
                 PI<span class="text-accent-dot">.</span>
             </a>
 
-            <nav aria-label="Main Navigation" data-i18n-aria-label="mainNavigation">
+            <nav aria-label="Main Navigation">
                 <ul class="nav-links">
-                    <li><a href="#work" class="nav-link" data-i18n="navWork">Work</a></li>
-                    <li><a href="#process" class="nav-link" data-i18n="navProcess">How I Build</a></li>
-                    <li><a href="#experience" class="nav-link" data-i18n="navExperience">Experience</a></li>
-                    <li><a href="#technologies" class="nav-link" data-i18n="navTechnologies">Technologies</a></li>
-                    <li><a href="#about" class="nav-link" data-i18n="navAbout">About</a></li>
-                    <li><a href="#contact" class="nav-link" data-i18n="navContact">Contact</a></li>
+                    <li><a href="#work" class="nav-link">Work</a></li>
+                    <li><a href="#process" class="nav-link">How I Build</a></li>
+                    <li><a href="#experience" class="nav-link">Experience</a></li>
+                    <li><a href="#technologies" class="nav-link">Technologies</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
                 </ul>
             </nav>
 
             <div class="nav-actions">
-                <label class="language-control">
-                    <span class="sr-only" data-i18n="languageLabel">Language</span>
-                    <select id="language-select" aria-label="Language" data-i18n-aria-label="languageLabel">
-                        <option value="en">EN</option>
-                        <option value="es">ES</option>
-                    </select>
-                </label>
+                <button class="palette-trigger" id="palette-trigger" aria-haspopup="dialog" aria-label="Open quick navigation"><kbd>Ctrl K</kbd></button>
+                <a class="lang-switch" href="es/" hreflang="es" lang="es" data-lang="es" aria-label="Switch to Spanish" title="Switch to Spanish">ES</a>
                 <!-- Theme Switcher Button -->
-                <button class="theme-toggle" id="theme-toggle" aria-label="Switch visual theme" data-i18n-aria-label="themeToggle">
-                    <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-                    <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Switch visual theme">
+                    <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
+                    <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
                 </button>
 
-                <a href="https://www.linkedin.com/in/pablo-interiano-6775442a5" class="btn btn-secondary" target="_blank" rel="noopener">LinkedIn ↗</a>
+                <a href="https://www.linkedin.com/in/pablo-interiano-6775442a5" class="btn btn-secondary nav-linkedin" target="_blank" rel="noopener">LinkedIn ↗</a>
 
-                <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" data-i18n-aria-label="menuToggle" aria-expanded="false">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+                <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"></path></svg>
                 </button>
             </div>
         </div>
     </header>
 
     <!-- Mobile Navigation Drawer -->
-    <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    <div class="mobile-nav" id="mobile-nav" aria-hidden="true" inert>
         <ul class="mobile-nav-links">
-            <li><a href="#work" class="mobile-nav-link" data-i18n="navWork">Work</a></li>
-            <li><a href="#process" class="mobile-nav-link" data-i18n="navProcess">How I Build</a></li>
-            <li><a href="#experience" class="mobile-nav-link" data-i18n="navExperience">Experience</a></li>
-            <li><a href="#technologies" class="mobile-nav-link" data-i18n="navTechnologies">Technologies</a></li>
-            <li><a href="#about" class="mobile-nav-link" data-i18n="navAbout">About</a></li>
-            <li><a href="#contact" class="mobile-nav-link" data-i18n="navContact">Contact</a></li>
+            <li><a href="#work" class="mobile-nav-link">Work</a></li>
+            <li><a href="#process" class="mobile-nav-link">How I Build</a></li>
+            <li><a href="#experience" class="mobile-nav-link">Experience</a></li>
+            <li><a href="#technologies" class="mobile-nav-link">Technologies</a></li>
+            <li><a href="#about" class="mobile-nav-link">About</a></li>
+            <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
         </ul>
-        <a href="mailto:interianopablo@gmail.com" class="btn btn-primary" style="width: 100%;" data-i18n="emailMe">Email me ↗</a>
+        <div class="mobile-nav-actions">
+            <a href="mailto:interianoppablo@gmail.com" class="btn btn-primary">Email me ↗</a>
+        </div>
     </div>
 
     <main id="main-content">
@@ -89,45 +127,50 @@
         <!-- PERSONAL DATA: Hero Section -->
         <section class="hero" id="hero">
             <svg class="art-layer hero-art" viewBox="0 0 1440 900" aria-hidden="true">
-                <path class="art-line art-line--wine" d="M-40 640C270 420 420 860 760 570S1160 210 1490 380"/>
-                <path class="art-line art-line--taupe" d="M80 150C340 80 410 330 670 250S1090 80 1390 170"/>
-                <circle class="art-ring art-ring--brass" cx="1120" cy="260" r="150"/>
-                <path class="art-arc art-line--wine" d="M1070 260a50 50 0 0 1 100 0"/>
-                <circle class="art-node art-node--wine" cx="760" cy="570" r="5"/>
-                <circle class="art-node art-node--brass" cx="1120" cy="410" r="4"/>
+                <path class="art-line art-line--wine" d="M-40 640C270 420 420 860 760 570S1160 210 1490 380"></path>
+                <path class="art-line art-line--taupe" d="M80 150C340 80 410 330 670 250S1090 80 1390 170"></path>
+                <circle class="art-ring art-ring--brass" cx="1120" cy="260" r="150"></circle>
+                <path class="art-arc art-line--wine" d="M1070 260a50 50 0 0 1 100 0"></path>
+                <circle class="art-node art-node--wine" cx="760" cy="570" r="5"></circle>
+                <circle class="art-node art-node--brass" cx="1120" cy="410" r="4"></circle>
                 <text class="art-coordinate" x="90" y="145">14° 04' N / TEGUCIGALPA, HN</text>
             </svg>
             <div class="container hero-grid">
                 <div class="hero-content">
                     <div class="hero-badge">
                         <span class="status-dot"></span>
-                        <span data-i18n="heroBadge">JUNIOR SOFTWARE DEVELOPER · OPEN TO REMOTE OPPORTUNITIES</span>
+                        <span>JUNIOR SOFTWARE DEVELOPER · OPEN TO REMOTE OPPORTUNITIES</span>
                     </div>
                     <h1 class="hero-title">
                         PABLO<br>INTERIANO<span class="text-accent-dot">.</span>
                     </h1>
                     <p class="hero-headline">
-                        <span data-i18n="heroHeadline">I build reliable web applications for real organizational workflows.</span>
+                        <span>I build reliable web applications for real organizational workflows.</span>
                     </p>
                     <p class="hero-subline">
                         Laravel · Angular · Node.js · SQL
                     </p>
                     <div class="hero-actions">
-                        <a href="#work" class="btn btn-primary" data-i18n="viewWork">View my work</a>
+                        <a href="#work" class="btn btn-primary">View my work</a>
                         <a href="https://www.linkedin.com/in/pablo-interiano-6775442a5" class="btn btn-secondary" target="_blank" rel="noopener">LinkedIn ↗</a>
                     </div>
                 </div>
 
-                <div class="profile-photo-placeholder" id="system-core" role="img" aria-label="Photo placeholder for Pablo Interiano">
-                    <div>
-                        <span>PIC<br>HERE</span>
+                <figure class="hero-figure" id="hero-figure">
+                    <div class="figure-frame">
+                        <img src="img/profile.jpg" alt="Pablo Interiano" width="560" height="747" decoding="async" onerror="this.closest('.hero-figure').classList.add('is-empty')">
                     </div>
-                </div>
+                    <figcaption class="figure-caption">
+                        <span class="figure-ruler" aria-hidden="true"></span>
+                        <span class="figure-row"><span>FIG. 01 — PABLO INTERIANO</span><span>1:1</span></span>
+                        <span class="figure-row"><span>14° 04′ N · 87° 12′ W</span><span>TEGUCIGALPA, HN</span></span>
+                    </figcaption>
+                </figure>
             </div>
 
             <div class="scroll-indicator">
-                <span data-i18n="scroll">SCROLL</span>
-                <svg class="scroll-arrow" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+                <span>SCROLL</span>
+                <svg class="scroll-arrow" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"></path></svg>
             </div>
         </section>
 
@@ -138,205 +181,117 @@
         <section class="section" id="work">
             <div class="container">
                 <div class="section-header">
-                    <span class="section-label" data-i18n="workLabel">02 / SELECTED WORK</span>
-                    <h2 class="section-title"><span data-i18n="workTitle">Selected Work</span><span class="text-accent-dot">.</span></h2>
+                    <span class="section-label">02 / SELECTED WORK</span>
+                    <h2 class="section-title"><span>Selected Work</span><span class="text-accent-dot">.</span></h2>
                 </div>
 
                 <div class="projects-stack">
-                    <!-- PROJECT 01 -->
+                    <!-- FEATURED PROJECT 01 -->
                     <article class="project-card project-card--one">
                         <span class="project-ghost" aria-hidden="true">01</span>
                         <svg class="art-layer project-art project-art--one" viewBox="0 0 800 600" aria-hidden="true">
-                            <circle class="art-ring art-ring--light" cx="560" cy="280" r="210"/>
-                            <path class="art-line art-line--light" d="M80 400H710M560 70V510"/>
-                            <path class="art-arc art-line--brass" d="M405 280a155 155 0 0 1 310 0"/>
-                            <circle class="art-node art-node--brass" cx="715" cy="280" r="7"/>
+                            <circle class="art-ring art-ring--light" cx="560" cy="280" r="210"></circle>
+                            <path class="art-line art-line--light" d="M80 400H710M560 70V510"></path>
+                            <path class="art-arc art-line--brass" d="M405 280a155 155 0 0 1 310 0"></path>
+                            <circle class="art-node art-node--brass" cx="715" cy="280" r="7"></circle>
                         </svg>
                         <div class="project-info">
                             <div class="project-meta">
                                 <span class="project-number">01</span>
                                 <span>/ 2026</span>
-                                <span data-i18n="projectOneMeta">· HUMAN RESOURCES SYSTEM</span>
+                                <span>· HUMAN RESOURCES SYSTEM</span>
                             </div>
-                            <h3 class="project-title" data-i18n="projectOneTitle">Human Resources Management System</h3>
-                            <p class="project-description" data-i18n="projectOneDescription">
-                                Internal HR platform supporting employee, payroll, deductions, Honduran income tax, reporting, and validation workflows.
-                            </p>
-                            <div class="project-tags">
-                                <span class="tag-pill">Laravel</span>
-                                <span class="tag-pill">Livewire</span>
-                                <span class="tag-pill">JavaScript</span>
-                                <span class="tag-pill">SQL</span>
-                            </div>
-                            <p class="project-role" data-i18n="projectOneRole">ROLE / Full-stack development · Payroll and reporting workflows</p>
-                            <button class="btn btn-secondary open-modal" data-project="01" data-i18n="caseStudy">Explore case study ↗</button>
+                            <h3 class="project-title">Human Resources Management System</h3>
+                            <p class="project-description">Internal HR platform supporting employee, payroll, deductions, Honduran income tax, reporting, and validation workflows.</p>
+                            <button class="btn btn-secondary open-modal" data-project="01">Explore case study ↗</button>
                         </div>
-                        <div class="project-visual">
-                            <!-- Placeholder visual dashboard mockup -->
-                            <div class="mockup-header">
-                                <div class="mockup-dot"></div>
-                                <div class="mockup-dot"></div>
-                                <div class="mockup-dot"></div>
-                            </div>
-                            <div class="mockup-body">
-                                <div class="mockup-dash-grid">
-                                    <div class="mockup-card">
-                                        <div class="mockup-bar accent"></div>
-                                        <div class="mockup-bar w-80"></div>
-                                        <div class="mockup-bar w-40"></div>
-                                    </div>
-                                    <div class="mockup-card">
-                                        <div class="mockup-bar w-80"></div>
-                                        <div class="mockup-bar w-40"></div>
-                                    </div>
-                                </div>
-                                <div class="mockup-card" style="flex: 1;">
-                                    <div class="mockup-bar w-40"></div>
-                                    <div class="mockup-bar w-80"></div>
-                                </div>
-                            </div>
-                        </div>
+                        <aside class="plate" aria-label="Project 01 sheet">
+                            <div class="plate-head"><span><span>SHEET</span> 01</span><span>REV. 2026</span></div>
+                            <dl class="plate-spec">
+                                <div><dt>STACK</dt><dd>Laravel · Livewire · JavaScript · SQL</dd></div>
+                                <div><dt>ROLE</dt><dd>Full-stack · Payroll and reporting</dd></div>
+                                <div><dt>STATUS</dt><dd>Internal system</dd></div>
+                            </dl>
+                            <p class="plate-fact"><span>KEY FACT</span><span>Honduran income tax and payroll deductions, with duplicate-record safeguards</span></p>
+                        </aside>
                     </article>
 
-                    <!-- PROJECT 02 -->
-                    <article class="project-card reverse project-card--two">
-                        <span class="project-ghost" aria-hidden="true">02</span>
-                        <svg class="art-layer project-art project-art--two" viewBox="0 0 800 600" aria-hidden="true">
-                            <path class="art-line art-line--sage" d="M80 90V510M150 90V510M220 90V510M290 90V510M360 90V510"/>
-                            <path class="art-line art-line--sage" d="M80 440C220 300 350 510 510 350S650 220 760 310"/>
-                            <circle class="art-node art-node--sage" cx="510" cy="350" r="6"/>
-                            <rect class="art-shape art-shape--sage" x="570" y="90" width="120" height="180"/>
-                        </svg>
-                        <div class="project-info">
-                            <div class="project-meta">
-                                <span class="project-number">02</span>
-                                <span>/ 2025–2026</span>
-                                <span data-i18n="projectTwoMeta">· UNIVERSITY RESEARCH PLATFORM</span>
-                            </div>
-                            <h3 class="project-title" data-i18n="projectTwoTitle">SICIHT Research Management Platform</h3>
-                            <p class="project-description" data-i18n="projectTwoDescription">
-                                University platform for project registration, requests, expected results, file repositories, notifications, and administrative research workflows.
-                            </p>
-                            <div class="project-tags">
-                                <span class="tag-pill">Angular</span>
-                                <span class="tag-pill">Node.js</span>
-                                <span class="tag-pill">Express</span>
-                                <span class="tag-pill">SQL Server</span>
-                            </div>
-                            <p class="project-role" data-i18n="projectTwoRole">ROLE / Full-stack development · Database and administrative workflows</p>
-                            <button class="btn btn-secondary open-modal" data-project="02" data-i18n="caseStudy">Explore case study ↗</button>
-                        </div>
-                        <div class="project-visual">
-                            <!-- Placeholder visual code editor mockup -->
-                            <div class="mockup-header">
-                                <div class="mockup-dot"></div>
-                                <div class="mockup-dot"></div>
-                                <div class="mockup-dot"></div>
-                            </div>
-                            <div class="mockup-body">
-                                <div class="mockup-code-lines">
-                                    <div class="code-line"><span class="code-num">01</span><span><span class="code-kw">import</span> async_engine <span class="code-kw">from</span> "core"</span></div>
-                                    <div class="code-line"><span class="code-num">02</span><span><span class="code-kw">const</span> pipeline = <span class="code-kw">new</span> Pipeline({</span></div>
-                                    <div class="code-line"><span class="code-num">03</span><span>&nbsp;&nbsp;workers: 8,</span></div>
-                                    <div class="code-line"><span class="code-num">04</span><span>&nbsp;&nbsp;timeout: <span class="code-str">3000ms</span></span></div>
-                                    <div class="code-line"><span class="code-num">05</span><span>});</span></div>
+                    <!-- PROJECTS 02–04: compact expandable index -->
+                    <div class="project-index">
+                        <p class="rows-label"><span>MORE PROJECTS</span> / 03</p>
+                        <details class="project-row" name="projects">
+                            <summary>
+                                <span class="row-num">02</span>
+                                <span class="row-title">SICIHT Research Management Platform</span>
+                                <span class="row-stack">Angular · Node.js · SQL Server</span>
+                                <span class="row-year">2025–2026</span>
+                                <span class="row-toggle" aria-hidden="true"></span>
+                            </summary>
+                            <div class="row-body">
+                                <div class="row-info">
+                                    <p class="project-description">University platform for project registration, requests, expected results, file repositories, notifications, and administrative research workflows.</p>
+                                    <button class="btn btn-secondary open-modal" data-project="02">Explore case study ↗</button>
                                 </div>
+                                <aside class="plate" aria-label="Project 02 sheet">
+                            <div class="plate-head"><span><span>SHEET</span> 02</span><span>REV. 2025–26</span></div>
+                            <dl class="plate-spec">
+                                <div><dt>STACK</dt><dd>Angular · Node.js · Express · SQL Server</dd></div>
+                                <div><dt>ROLE</dt><dd>Full-stack · Database and admin workflows</dd></div>
+                                <div><dt>STATUS</dt><dd>University platform</dd></div>
+                            </dl>
+                            <p class="plate-fact"><span>KEY FACT</span><span>Tables, stored procedures and a file repository behind every request</span></p>
+                        </aside>
                             </div>
-                        </div>
-                    </article>
-
-                    <!-- PROJECT 03 -->
-                    <article class="project-card project-card--three">
-                        <span class="project-ghost" aria-hidden="true">03</span>
-                        <svg class="art-layer project-art project-art--three" viewBox="0 0 800 600" aria-hidden="true">
-                            <path class="art-line art-line--brass" d="M90 110H710M90 210H710M90 310H710"/>
-                            <rect class="art-shape art-shape--brass" x="470" y="110" width="130" height="100"/>
-                            <rect class="art-shape art-shape--brass" x="610" y="220" width="90" height="90"/>
-                            <path class="art-line art-line--brass" d="M160 80V340M440 80V340"/>
-                            <circle class="art-node art-node--brass" cx="440" cy="210" r="6"/>
-                        </svg>
-                        <div class="project-info">
-                            <div class="project-meta">
-                                <span class="project-number">03</span>
-                                <span>/ 2025</span>
-                                <span data-i18n="projectThreeMeta">· UNIVERSITY PLATFORM</span>
-                            </div>
-                            <h3 class="project-title" data-i18n="projectThreeTitle">UNAH University Linkage Platform</h3>
-                            <p class="project-description" data-i18n="projectThreeDescription">
-                                Production university platform supporting course offering, registration, completed-course validation, and microcredential workflows.
-                            </p>
-                            <div class="project-tags">
-                                <span class="tag-pill">Next.js</span>
-                                <span class="tag-pill">React</span>
-                                <span class="tag-pill">Responsive UI</span>
-                                <span class="tag-pill">Frontend</span>
-                            </div>
-                            <p class="project-role" data-i18n="projectThreeRole">ROLE / Frontend development · Responsive interfaces</p>
-                            <button class="btn btn-secondary open-modal" data-project="03" data-i18n="caseStudy">Explore case study ↗</button>
-                        </div>
-                        <div class="project-visual">
-                            <div class="mockup-header">
-                                <div class="mockup-dot"></div>
-                                <div class="mockup-dot"></div>
-                                <div class="mockup-dot"></div>
-                            </div>
-                            <div class="mockup-body">
-                                <div class="mockup-card" style="height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
-                                    <div class="mockup-bar accent w-40"></div>
-                                    <div class="mockup-bar w-80"></div>
-                                    <div class="mockup-bar w-80"></div>
+                        </details>
+                        <details class="project-row" name="projects">
+                            <summary>
+                                <span class="row-num">03</span>
+                                <span class="row-title">UNAH University Linkage Platform</span>
+                                <span class="row-stack">Next.js · React</span>
+                                <span class="row-year">2025</span>
+                                <span class="row-toggle" aria-hidden="true"></span>
+                            </summary>
+                            <div class="row-body">
+                                <div class="row-info">
+                                    <p class="project-description">Production university platform supporting course offering, registration, completed-course validation, and microcredential workflows.</p>
+                                    <button class="btn btn-secondary open-modal" data-project="03">Explore case study ↗</button>
                                 </div>
+                                <aside class="plate" aria-label="Project 03 sheet">
+                            <div class="plate-head"><span><span>SHEET</span> 03</span><span>REV. 2025</span></div>
+                            <dl class="plate-spec">
+                                <div><dt>STACK</dt><dd>Next.js · React · Responsive UI</dd></div>
+                                <div><dt>ROLE</dt><dd>Frontend · Responsive interfaces</dd></div>
+                                <div><dt>STATUS</dt><dd>In production</dd></div>
+                            </dl>
+                            <p class="plate-fact"><span>KEY FACT</span><span>Completed-course validation feeding microcredential workflows</span></p>
+                        </aside>
                             </div>
-                        </div>
-                    </article>
-
-                    <!-- PROJECT 04 -->
-                    <article class="project-card reverse project-card--four">
-                        <span class="project-ghost" aria-hidden="true">04</span>
-                        <svg class="art-layer project-art project-art--four" viewBox="0 0 800 600" aria-hidden="true">
-                            <path class="art-line art-line--wine" d="M40 400C160 190 300 560 430 320S620 170 770 390"/>
-                            <path class="art-line art-line--taupe" d="M40 440C170 230 310 600 450 360S640 210 770 430"/>
-                            <circle class="art-node art-node--wine" cx="430" cy="320" r="7"/>
-                            <circle class="art-node art-node--taupe" cx="620" cy="210" r="5"/>
-                        </svg>
-                        <div class="project-info">
-                            <div class="project-meta">
-                                <span class="project-number">04</span>
-                                <span>/ 2026</span>
-                                <span data-i18n="projectFourMeta">· INTERNAL SUPPORT SYSTEM</span>
-                            </div>
-                            <h3 class="project-title" data-i18n="projectFourTitle">Internal Service Desk</h3>
-                            <p class="project-description" data-i18n="projectFourDescription">
-                                Internal ticketing system centralizing the registration, assignment, tracking, and resolution of technical support requests.
-                            </p>
-                            <div class="project-tags">
-                                <span class="tag-pill">Django</span>
-                                <span class="tag-pill">Python</span>
-                                <span class="tag-pill">SQL</span>
-                                <span class="tag-pill">Service Desk</span>
-                            </div>
-                            <p class="project-role" data-i18n="projectFourRole">ROLE / Full-stack development · Support request workflows</p>
-                            <button class="btn btn-secondary open-modal" data-project="04" data-i18n="caseStudy">Explore case study ↗</button>
-                        </div>
-                        <div class="project-visual">
-                            <div class="mockup-header">
-                                <div class="mockup-dot"></div>
-                                <div class="mockup-dot"></div>
-                                <div class="mockup-dot"></div>
-                            </div>
-                            <div class="mockup-body">
-                                <div class="mockup-dash-grid">
-                                    <div class="mockup-card">
-                                        <div class="mockup-bar w-80"></div>
-                                        <div class="mockup-bar accent w-40"></div>
-                                    </div>
-                                    <div class="mockup-card">
-                                        <div class="mockup-bar w-80"></div>
-                                    </div>
+                        </details>
+                        <details class="project-row" name="projects">
+                            <summary>
+                                <span class="row-num">04</span>
+                                <span class="row-title">Internal Service Desk</span>
+                                <span class="row-stack">Django · Python · SQL</span>
+                                <span class="row-year">2026</span>
+                                <span class="row-toggle" aria-hidden="true"></span>
+                            </summary>
+                            <div class="row-body">
+                                <div class="row-info">
+                                    <p class="project-description">Internal ticketing system centralizing the registration, assignment, tracking, and resolution of technical support requests.</p>
+                                    <button class="btn btn-secondary open-modal" data-project="04">Explore case study ↗</button>
                                 </div>
+                                <aside class="plate" aria-label="Project 04 sheet">
+                            <div class="plate-head"><span><span>SHEET</span> 04</span><span>REV. 2026</span></div>
+                            <dl class="plate-spec">
+                                <div><dt>STACK</dt><dd>Django · Python · SQL</dd></div>
+                                <div><dt>ROLE</dt><dd>Full-stack · Support workflows</dd></div>
+                                <div><dt>STATUS</dt><dd>Internal system</dd></div>
+                            </dl>
+                            <p class="plate-fact"><span>KEY FACT</span><span>Registration, assignment, tracking and resolution in one queue</span></p>
+                        </aside>
                             </div>
-                        </div>
-                    </article>
+                        </details>
+                    </div>
                 </div>
             </div>
         </section>
@@ -347,31 +302,25 @@
         <section class="section" id="process">
             <div class="container">
                 <div class="section-header">
-                    <span class="section-label" data-i18n="processLabel">03 / HOW I BUILD</span>
-                    <h2 class="section-title"><span data-i18n="processTitle">How I Build</span><span class="text-accent-dot">.</span></h2>
+                    <span class="section-label">03 / HOW I BUILD</span>
+                    <h2 class="section-title"><span>How I Build</span><span class="text-accent-dot">.</span></h2>
                 </div>
 
                 <div class="process-grid">
                     <div class="process-card">
                         <span class="process-num">01</span>
-                        <h3 class="process-title" data-i18n="processUnderstand">UNDERSTAND</h3>
-                        <p class="process-desc" data-i18n="processUnderstandDescription">
-                            I start by understanding the problem, business goals, and constraints before choosing the technology stack.
-                        </p>
+                        <h3 class="process-title">UNDERSTAND</h3>
+                        <p class="process-desc">I map the workflow and its rules with the people who run it before choosing the stack. In payroll, that meant the tax rules and their edge cases first.</p>
                     </div>
                     <div class="process-card">
                         <span class="process-num">02</span>
-                        <h3 class="process-title" data-i18n="processBuild">BUILD</h3>
-                        <p class="process-desc" data-i18n="processBuildDescription">
-                            I care about maintainable code, type safety, usable interfaces, and predictable, deterministic behavior.
-                        </p>
+                        <h3 class="process-title">BUILD</h3>
+                        <p class="process-desc">Business rules live in one place, with validation and duplicate-record checks in front of the data, so a report can be trusted.</p>
                     </div>
                     <div class="process-card">
                         <span class="process-num">03</span>
-                        <h3 class="process-title" data-i18n="processIterate">ITERATE</h3>
-                        <p class="process-desc" data-i18n="processIterateDescription">
-                            Ship fast, gather real metrics, refine continuously, and evolve systems based on genuine usage data.
-                        </p>
+                        <h3 class="process-title">DELIVER</h3>
+                        <p class="process-desc">Frontend, backend and database changes ship together through Git and GitLab, so the layers never drift apart.</p>
                     </div>
                 </div>
             </div>
@@ -384,8 +333,8 @@
         <section class="section" id="experience">
             <div class="container">
                 <div class="section-header">
-                    <span class="section-label" data-i18n="experienceLabel">04 / EXPERIENCE</span>
-                    <h2 class="section-title"><span data-i18n="experienceTitle">Experience</span><span class="text-accent-dot">.</span></h2>
+                    <span class="section-label">04 / EXPERIENCE</span>
+                    <h2 class="section-title"><span>Experience</span><span class="text-accent-dot">.</span></h2>
                 </div>
 
                 <div class="timeline">
@@ -393,13 +342,13 @@
                     <div class="timeline-item">
                         <div class="timeline-year">2026</div>
                         <div class="timeline-content">
-                            <h3 class="timeline-role" data-i18n="coveloRole">Software Developer Intern</h3>
-                            <div class="timeline-company" data-i18n="coveloCompany">Fundación COVELO · Tegucigalpa, Honduras · Jun 2026 – Present</div>
+                            <h3 class="timeline-role">Software Developer Intern</h3>
+                            <div class="timeline-company">Fundación COVELO · Tegucigalpa, Honduras · Jun 2026 – Present</div>
                             <ul class="timeline-bullets">
-                                <li data-i18n="coveloOne">Developing an internal Service Desk ticketing system with Django and Python for technical support workflows.</li>
-                                <li data-i18n="coveloTwo">Building HR management features with Laravel, Livewire, JavaScript, and SQL for employee, payroll, and reporting processes.</li>
-                                <li data-i18n="coveloThree">Implemented payroll deductions and Honduran income tax calculations with validation and duplicate-record safeguards.</li>
-                                <li data-i18n="coveloFour">Developed report filters and exports, plus responsive WordPress components and production website optimizations.</li>
+                                <li>Developing an internal Service Desk ticketing system with Django and Python for technical support workflows.</li>
+                                <li>Building HR management features with Laravel, Livewire, JavaScript, and SQL for employee, payroll, and reporting processes.</li>
+                                <li>Implemented payroll deductions and Honduran income tax calculations with validation and duplicate-record safeguards.</li>
+                                <li>Developed report filters and exports, plus responsive WordPress components and production website optimizations.</li>
                             </ul>
                         </div>
                     </div>
@@ -408,12 +357,12 @@
                     <div class="timeline-item">
                         <div class="timeline-year">2025</div>
                         <div class="timeline-content">
-                            <h3 class="timeline-role" data-i18n="sicihtRole">Full Stack Developer Intern</h3>
-                            <div class="timeline-company" data-i18n="sicihtCompany">SICIHT UNAH · Tegucigalpa, Honduras · Nov 2025 – Mar 2026</div>
+                            <h3 class="timeline-role">Full Stack Developer Intern</h3>
+                            <div class="timeline-company">SICIHT UNAH · Tegucigalpa, Honduras · Nov 2025 – Mar 2026</div>
                             <ul class="timeline-bullets">
-                                <li data-i18n="sicihtOne">Developed and maintained university research management functionality with Angular, Node.js, Express, and SQL Server.</li>
-                                <li data-i18n="sicihtTwo">Created database tables, stored procedures, and queries for registrations, requests, repositories, and notifications.</li>
-                                <li data-i18n="sicihtThree">Delivered coordinated frontend, backend, and database changes for administrative workflows using Git and GitLab.</li>
+                                <li>Developed and maintained university research management functionality with Angular, Node.js, Express, and SQL Server.</li>
+                                <li>Created database tables, stored procedures, and queries for registrations, requests, repositories, and notifications.</li>
+                                <li>Delivered coordinated frontend, backend, and database changes for administrative workflows using Git and GitLab.</li>
                             </ul>
                         </div>
                     </div>
@@ -422,11 +371,11 @@
                     <div class="timeline-item">
                         <div class="timeline-year">2025</div>
                         <div class="timeline-content">
-                            <h3 class="timeline-role" data-i18n="unahRole">Frontend Developer</h3>
-                            <div class="timeline-company" data-i18n="unahCompany">UNAH University Linkage Platform · 2025</div>
+                            <h3 class="timeline-role">Frontend Developer</h3>
+                            <div class="timeline-company">UNAH University Linkage Platform · 2025</div>
                             <ul class="timeline-bullets">
-                                <li data-i18n="unahOne">Developed responsive production interfaces with Next.js for course registration and validation workflows.</li>
-                                <li data-i18n="unahTwo">Supported course offerings, completed-course validation, and microcredential processes.</li>
+                                <li>Developed responsive production interfaces with Next.js for course registration and validation workflows.</li>
+                                <li>Supported course offerings, completed-course validation, and microcredential processes.</li>
                             </ul>
                         </div>
                     </div>
@@ -441,59 +390,59 @@
         <section class="section" id="technologies">
             <div class="container">
                 <div class="section-header">
-                    <span class="section-label" data-i18n="technologiesLabel">05 / TECHNOLOGIES</span>
-                    <h2 class="section-title"><span data-i18n="technologiesTitle">Tools I Work With</span><span class="text-accent-dot">.</span></h2>
+                    <span class="section-label">05 / TECHNOLOGIES</span>
+                    <h2 class="section-title"><span>Tools I Work With</span><span class="text-accent-dot">.</span></h2>
                 </div>
                 <svg class="art-layer tech-art" viewBox="0 0 600 460" aria-hidden="true">
-                    <path class="art-line art-line--wine" d="M40 330C140 220 210 410 315 300S450 180 560 250"/>
-                    <path class="art-line art-line--brass" d="M40 100H560M40 150H560M40 200H560"/>
-                    <circle class="art-node art-node--sage" cx="315" cy="300" r="8"/>
-                    <circle class="art-node art-node--brass" cx="450" cy="180" r="5"/>
-                    <text class="art-coordinate" x="42" y="80" data-i18n="toolchainMap">TOOLCHAIN / SIGNAL MAP</text>
+                    <path class="art-line art-line--wine" d="M40 330C140 220 210 410 315 300S450 180 560 250"></path>
+                    <path class="art-line art-line--brass" d="M40 100H560M40 150H560M40 200H560"></path>
+                    <circle class="art-node art-node--sage" cx="315" cy="300" r="8"></circle>
+                    <circle class="art-node art-node--brass" cx="450" cy="180" r="5"></circle>
+                    <text class="art-coordinate" x="42" y="80">TOOLCHAIN / SIGNAL MAP</text>
                 </svg>
 
+                <p class="tech-legend" aria-hidden="true">
+                    <span class="lv lv--prod"><i></i><span>In production work</span></span>
+                    <span class="lv lv--study"><i></i><span>Learning / side projects</span></span>
+                </p>
+
                 <div class="tech-grid">
-                    <!-- Category: Frontend -->
                     <div>
                         <h3 class="tech-category-title">Frontend</h3>
                         <ul class="tech-list">
-                            <li class="tech-item"><span class="tech-name"><span class="tech-logo">Ng</span>Angular</span> <span class="tech-idx">01</span></li>
-                            <li class="tech-item"><span class="tech-name"><span class="tech-logo">R/N</span>React / Next.js</span> <span class="tech-idx">02</span></li>
-                            <li class="tech-item"><span class="tech-name"><span class="tech-logo">JS</span>JavaScript / TypeScript</span> <span class="tech-idx">03</span></li>
-                            <li class="tech-item"><span class="tech-name"><span class="tech-logo">H/C</span>HTML5 / CSS3</span> <span class="tech-idx">04</span></li>
+                            <li class="tech-item" data-level="prod"><span class="tech-name">Angular</span><span class="tech-level"><span>PROD</span></span></li>
+                            <li class="tech-item" data-level="prod"><span class="tech-name">React / Next.js</span><span class="tech-level"><span>PROD</span></span></li>
+                            <li class="tech-item" data-level="prod"><span class="tech-name">JavaScript / TypeScript</span><span class="tech-level"><span>PROD</span></span></li>
+                            <li class="tech-item" data-level="prod"><span class="tech-name">HTML5 / CSS3</span><span class="tech-level"><span>PROD</span></span></li>
                         </ul>
                     </div>
 
-                    <!-- Category: Backend -->
                     <div>
                         <h3 class="tech-category-title">Backend</h3>
                         <ul class="tech-list">
-                            <li class="tech-item"><span class="tech-name"><span class="tech-logo">La</span>Laravel / Livewire / PHP</span> <span class="tech-idx">01</span></li>
-                            <li class="tech-item"><span class="tech-name"><span class="tech-logo">N</span>Node.js / Express</span> <span class="tech-idx">02</span></li>
-                            <li class="tech-item"><span class="tech-name"><span class="tech-logo">Dj</span>Django / Python</span> <span class="tech-idx">03</span></li>
-                            <li class="tech-item"><span class="tech-name"><span class="tech-logo">API</span>REST APIs</span> <span class="tech-idx">04</span></li>
+                            <li class="tech-item" data-level="prod"><span class="tech-name">Laravel / Livewire / PHP</span><span class="tech-level"><span>PROD</span></span></li>
+                            <li class="tech-item" data-level="prod"><span class="tech-name">Node.js / Express</span><span class="tech-level"><span>PROD</span></span></li>
+                            <li class="tech-item" data-level="prod"><span class="tech-name">Django / Python</span><span class="tech-level"><span>PROD</span></span></li>
+                            <li class="tech-item" data-level="prod"><span class="tech-name">REST APIs</span><span class="tech-level"><span>PROD</span></span></li>
                         </ul>
                     </div>
 
-                    <!-- Category: Data -->
                     <div>
-                        <h3 class="tech-category-title" data-i18n="dataCategory">Data</h3>
+                        <h3 class="tech-category-title">Data</h3>
                         <ul class="tech-list">
-                            <li class="tech-item"><span class="tech-name"><span class="tech-logo">SQL</span>SQL Server</span> <span class="tech-idx">01</span></li>
-                            <li class="tech-item"><span class="tech-name"><span class="tech-logo">My</span>MySQL</span> <span class="tech-idx">02</span></li>
-                            <li class="tech-item"><span class="tech-name"><span class="tech-logo">SP</span><span data-i18n="storedProcedures">Stored Procedures</span></span> <span class="tech-idx">03</span></li>
-                            <li class="tech-item"><span class="tech-name"><span class="tech-logo">SQL</span>SQL</span> <span class="tech-idx">04</span></li>
+                            <li class="tech-item" data-level="prod"><span class="tech-name">SQL Server</span><span class="tech-level"><span>PROD</span></span></li>
+                            <li class="tech-item" data-level="prod"><span class="tech-name"><span>Stored Procedures</span></span><span class="tech-level"><span>PROD</span></span></li>
+                            <li class="tech-item" data-level="study"><span class="tech-name">MySQL</span><span class="tech-level"><span>LEARNING</span></span></li>
                         </ul>
                     </div>
 
-                    <!-- Category: Tools -->
                     <div>
-                        <h3 class="tech-category-title" data-i18n="toolsCategory">Tools</h3>
+                        <h3 class="tech-category-title">Tools</h3>
                         <ul class="tech-list">
-                            <li class="tech-item"><span class="tech-name"><span class="tech-logo">G</span>Git / GitLab</span> <span class="tech-idx">01</span></li>
-                            <li class="tech-item"><span class="tech-name"><span class="tech-logo">Do</span>Docker</span> <span class="tech-idx">02</span></li>
-                            <li class="tech-item"><span class="tech-name"><span class="tech-logo">Lx</span>Linux / Bash</span> <span class="tech-idx">03</span></li>
-                            <li class="tech-item"><span class="tech-name"><span class="tech-logo">Sc</span>Scrum</span> <span class="tech-idx">04</span></li>
+                            <li class="tech-item" data-level="prod"><span class="tech-name">Git / GitLab</span><span class="tech-level"><span>PROD</span></span></li>
+                            <li class="tech-item" data-level="study"><span class="tech-name">Docker</span><span class="tech-level"><span>LEARNING</span></span></li>
+                            <li class="tech-item" data-level="study"><span class="tech-name">Linux / Bash</span><span class="tech-level"><span>LEARNING</span></span></li>
+                            <li class="tech-item" data-level="study"><span class="tech-name">Scrum</span><span class="tech-level"><span>LEARNING</span></span></li>
                         </ul>
                     </div>
                 </div>
@@ -507,58 +456,54 @@
         <section class="section" id="about">
             <div class="container">
                 <div class="section-header">
-                    <span class="section-label" data-i18n="aboutLabel">06 / ABOUT</span>
-                    <h2 class="section-title"><span data-i18n="aboutTitle">Behind the Code</span><span class="text-accent-dot">.</span></h2>
+                    <span class="section-label">06 / ABOUT</span>
+                    <h2 class="section-title"><span>Behind the Code</span><span class="text-accent-dot">.</span></h2>
                 </div>
-                <!-- OPTIONAL PERSONAL PORTRAIT: place an image inside .portrait-slot when available. -->
-                <div class="portrait-slot" aria-hidden="true"></div>
                 <svg class="art-layer about-art" viewBox="0 0 650 620" aria-hidden="true">
-                    <path class="art-shape art-shape--wine" d="M150 110C260 15 490 80 500 230S375 420 470 530 210 650 120 480 45 200 150 110Z"/>
-                    <path class="art-line art-line--sage" d="M110 430C220 300 310 560 500 330"/>
-                    <circle class="art-ring art-ring--brass" cx="410" cy="210" r="94"/>
-                    <circle class="art-node art-node--brass" cx="500" cy="330" r="7"/>
+                    <path class="art-shape art-shape--wine" d="M150 110C260 15 490 80 500 230S375 420 470 530 210 650 120 480 45 200 150 110Z"></path>
+                    <path class="art-line art-line--sage" d="M110 430C220 300 310 560 500 330"></path>
+                    <circle class="art-ring art-ring--brass" cx="410" cy="210" r="94"></circle>
+                    <circle class="art-node art-node--brass" cx="500" cy="330" r="7"></circle>
                 </svg>
 
                 <div class="about-layout">
                     <div>
-                        <p class="about-text" data-i18n="aboutText">
-                            Systems Engineering student with hands-on experience building and maintaining web applications with Laravel, Livewire, Angular, Node.js, PHP, and SQL. I translate organizational requirements into reliable software through business logic, REST APIs, database development, responsive interfaces, and production work.
-                        </p>
+                        <p class="about-text">Systems Engineering student with hands-on experience building and maintaining web applications with Laravel, Livewire, Angular, Node.js, PHP, and SQL. I translate organizational requirements into reliable software through business logic, REST APIs, database development, responsive interfaces, and production work.</p>
 
                         <div class="about-meta-grid">
                             <div>
-                                <div class="meta-label" data-i18n="basedIn">Based in</div>
+                                <div class="meta-label">Based in</div>
                                 <div class="meta-value">Tegucigalpa, Honduras</div>
                             </div>
                             <div>
-                                <div class="meta-label" data-i18n="languages">Languages</div>
-                                <div class="meta-value" data-i18n="spokenLanguages">Spanish · English B2 · French A2</div>
+                                <div class="meta-label">Languages</div>
+                                <div class="meta-value">Spanish · English B2 · French A2</div>
                             </div>
                             <div>
-                                <div class="meta-label" data-i18n="focus">Focus</div>
-                                <div class="meta-value" data-i18n="focusValue">Full-stack Web Development</div>
+                                <div class="meta-label">Focus</div>
+                                <div class="meta-value">Full-stack Web Development</div>
                             </div>
                             <div>
-                                <div class="meta-label" data-i18n="status">Status</div>
-                                <div class="meta-value" data-i18n="statusValue">Open to remote opportunities</div>
+                                <div class="meta-label">Status</div>
+                                <div class="meta-value">Open to remote opportunities</div>
                             </div>
                         </div>
                     </div>
 
                     <div>
-                        <h3 class="off-keyboard-title" data-i18n="educationTitle">EDUCATION &amp; CERTIFICATION</h3>
+                        <h3 class="off-keyboard-title">EDUCATION &amp; CERTIFICATION</h3>
                         <div class="off-keyboard-cards">
                             <div class="interest-card">
-                                <span class="interest-name" data-i18n="unahEducation">UNAH · Systems Engineering</span>
-                                <span class="interest-detail" data-i18n="unahDate">2021 – Expected Mar 2027</span>
+                                <span class="interest-name">UNAH · Systems Engineering</span>
+                                <span class="interest-detail">2021 – Expected Mar 2027</span>
                             </div>
                             <div class="interest-card">
-                                <span class="interest-name" data-i18n="frontEndCertification">Front-End Development</span>
+                                <span class="interest-name">Front-End Development</span>
                                 <span class="interest-detail">CADERH · 2022 – 2023</span>
                             </div>
                             <div class="interest-card">
                                 <span class="interest-name">Metropolitan School</span>
-                                <span class="interest-detail" data-i18n="bilingualProgram">Bilingual Program · 2021</span>
+                                <span class="interest-detail">Bilingual Program · 2021</span>
                             </div>
                         </div>
                     </div>
@@ -573,57 +518,113 @@
         <section class="section contact-section" id="contact">
             <div class="container">
                 <svg class="art-layer contact-art" viewBox="0 0 1300 850" aria-hidden="true">
-                    <circle class="art-shape art-shape--wine" cx="1060" cy="260" r="240"/>
-                    <circle class="art-ring art-ring--brass" cx="1060" cy="260" r="310"/>
-                    <path class="art-line art-line--sage" d="M630 660H1220"/>
-                    <circle class="art-node art-node--wine" cx="1220" cy="660" r="8"/>
+                    <circle class="art-shape art-shape--wine" cx="1060" cy="260" r="240"></circle>
+                    <circle class="art-ring art-ring--brass" cx="1060" cy="260" r="310"></circle>
+                    <path class="art-line art-line--sage" d="M630 660H1220"></path>
+                    <circle class="art-node art-node--wine" cx="1220" cy="660" r="8"></circle>
                     <text class="art-pi" x="975" y="330">PI.</text>
                 </svg>
-                <span class="section-label" data-i18n="contactLabel">07 / CONTACT</span>
+                <span class="section-label">07 / CONTACT</span>
                 <h2 class="contact-heading">
-                    <span class="contact-word" data-i18n="contactLineOne">LET'S BUILD</span>
-                    <span class="contact-word" data-i18n="contactLineTwo">SOMETHING</span>
-                    <span class="contact-word contact-word--accent"><span data-i18n="contactLineThree">USEFUL</span><span class="brand-dot">.</span></span>
+                    <span class="contact-word">LET'S BUILD</span>
+                    <span class="contact-word">SOMETHING</span>
+                    <span class="contact-word contact-word--accent"><span>USEFUL</span><span class="brand-dot">.</span></span>
                 </h2>
-                <p class="contact-sub" data-i18n="contactSub">
-                    Have a junior software development opportunity, web application, or organizational workflow worth improving? Let's talk.
-                </p>
+                <p class="contact-sub">Have a junior software development opportunity, web application, or organizational workflow worth improving? Let's talk.</p>
 
                 <div class="contact-links">
-                    <a href="mailto:interianopablo@gmail.com"><span data-i18n="email">Email</span> <span>interianopablo@gmail.com ↗</span></a>
-                    <a href="tel:+50498338468"><span data-i18n="phone">Phone</span> <span>+504 9833-8468 ↗</span></a>
-                    <a href="https://www.linkedin.com/in/pablo-interiano-6775442a5" target="_blank" rel="noopener">LinkedIn <span data-i18n="connect">Connect ↗</span></a>
-                    <a href="https://github.com/Interiano17" target="_blank" rel="noopener">GitHub <span data-i18n="viewCode">View code ↗</span></a>
-                    <a href="https://interiano17.github.io/portfolio/" target="_blank" rel="noopener"><span data-i18n="portfolio">Portfolio</span> <span data-i18n="visitSite">Visit site ↗</span></a>
+                    <a href="mailto:interianoppablo@gmail.com"><span>Email</span> <span>interianoppablo@gmail.com ↗</span></a>
+                    <a href="tel:+50498338468"><span>Phone</span> <span>+504 9833-8468 ↗</span></a>
+                    <a href="https://www.linkedin.com/in/pablo-interiano-6775442a5" target="_blank" rel="noopener">LinkedIn <span>Connect ↗</span></a>
+                    <a href="https://github.com/Interiano17" target="_blank" rel="noopener">GitHub <span>View code ↗</span></a>
                 </div>
 
+                <button class="btn btn-secondary copy-email" id="copy-email" type="button" data-email="interianoppablo@gmail.com" data-label="Copy email">Copy email</button>
+
                 <div class="footer-bottom">
-                    <div data-i18n="copyright">© 2026 Pablo Interiano. All rights reserved.</div>
-                    <div data-i18n="builtWith">Built with HTML, CSS, JavaScript & Anime.js</div>
+                    <div>© 2026 Pablo Interiano. All rights reserved.</div>
+                    <div class="footer-hint"><kbd>/</kbd> <span>quick navigation</span></div>
+                    <div>Built with HTML, CSS and JavaScript</div>
                 </div>
             </div>
         </section>
     </main>
 
     <!-- Modal Lightbox -->
-    <div class="modal-overlay" id="modal-overlay" aria-hidden="true">
-        <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-            <button class="modal-close" id="modal-close" aria-label="Close modal" data-i18n-aria-label="closeModal">✕</button>
-            <h3 class="project-title" id="modal-title" data-i18n="caseStudyOverview">Case Study Overview</h3>
-            <p class="project-description" id="modal-body" style="margin-top: 16px;" data-i18n="modalBody">
-                Project details are available on request.
-            </p>
+    <dialog class="modal" id="modal" aria-labelledby="modal-title">
+        <div class="modal-container">
+            <button class="modal-close" id="modal-close" aria-label="Close modal">✕</button>
+            <h3 class="project-title" id="modal-title">Case Study Overview</h3>
+            <div class="case" data-case="01" hidden="">
+                <p class="case-kicker">PAYROLL FLOW</p>
+                <ol class="flow">
+                    <li><span>Employee</span></li>
+                    <li><span>Payroll</span></li>
+                    <li><span>Deductions</span></li>
+                    <li><span>Income tax</span></li>
+                    <li><span>Validation</span></li>
+                    <li><span>Report / export</span></li>
+                </ol>
+                <p class="case-note">Duplicate-record safeguards run at the validation step, before anything reaches a report.</p>
+                <p class="case-kicker case-kicker--scope">WHAT I BUILT</p>
+                <ul class="case-scope">
+                    <li>Payroll deductions and Honduran income tax calculations, with validation and duplicate-record safeguards.</li>
+                    <li>Employee, payroll and reporting features in Laravel, Livewire, JavaScript and SQL.</li>
+                    <li>Report filters and exports.</li>
+                </ul>
+            </div>
+            <div class="case" data-case="02" hidden="">
+                <p class="case-kicker">SYSTEM MODULES</p>
+                <ol class="flow">
+                    <li><span>Project registration</span></li>
+                    <li><span>Requests</span></li>
+                    <li><span>Expected results</span></li>
+                    <li><span>File repository</span></li>
+                    <li><span>Notifications</span></li>
+                </ol>
+                <p class="case-note">Tables, stored procedures and queries sit behind every module.</p>
+                <p class="case-kicker case-kicker--scope">WHAT I BUILT</p>
+                <ul class="case-scope">
+                    <li>Research-management features in Angular, Node.js, Express and SQL Server.</li>
+                    <li>Tables, stored procedures and queries for registrations, requests, repositories and notifications.</li>
+                    <li>Coordinated frontend, backend and database changes delivered with Git and GitLab.</li>
+                </ul>
+            </div>
+            <div class="case" data-case="03" hidden="">
+                <p class="case-kicker">COURSE FLOW</p>
+                <ol class="flow">
+                    <li><span>Course offering</span></li>
+                    <li><span>Registration</span></li>
+                    <li><span>Completed-course validation</span></li>
+                    <li><span>Microcredential</span></li>
+                </ol>
+                <p class="case-note">Production platform; responsive Next.js interfaces for each step.</p>
+                <p class="case-kicker case-kicker--scope">WHAT I BUILT</p>
+                <ul class="case-scope">
+                    <li>Responsive production interfaces in Next.js for course registration and validation.</li>
+                    <li>Support for course offerings, completed-course validation and microcredential processes.</li>
+                </ul>
+            </div>
+            <div class="case" data-case="04" hidden="">
+                <p class="case-kicker">TICKET LIFECYCLE</p>
+                <ol class="flow">
+                    <li><span>Registration</span></li>
+                    <li><span>Assignment</span></li>
+                    <li><span>Tracking</span></li>
+                    <li><span>Resolution</span></li>
+                </ol>
+                <p class="case-note">One queue for every technical support request.</p>
+                <p class="case-kicker case-kicker--scope">WHAT I BUILT</p>
+                <ul class="case-scope">
+                    <li>Internal ticketing system built with Django and Python.</li>
+                    <li>Covers registration, assignment, tracking and resolution of technical support requests.</li>
+                </ul>
+            </div>
+            <p class="case-ask" id="modal-body">Want the full walkthrough — constraints, decisions and results? <a href='mailto:interianoppablo@gmail.com'>Ask me for it</a>.</p>
         </div>
-    </div>
+    </dialog>
 
     <!-- Toast Notification -->
-    <div class="toast" id="toast">
-        <span data-i18n="easterEgg">Achievement unlocked: You found the easter egg.</span>
-    </div>
-
-    <!-- ==========================================================================
-       JAVASCRIPT LOGIC
-       ========================================================================== -->
-    <script src="js/script.js"></script>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

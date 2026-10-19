@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pablo Interiano — Desarrollador de Software Junior</title>
+    <meta name="description" content="Portafolio de Pablo Interiano, Desarrollador de Software Junior enfocado en desarrollo web full stack, procesos de negocio confiables e interfaces responsivas.">
+    <meta name="theme-color" content="#0A0908">
+
+    <!-- Language alternates -->
+    <link rel="canonical" href="https://interiano17.github.io/portfolio/es/">
+    <link rel="alternate" hreflang="en" href="https://interiano17.github.io/portfolio/">
+    <link rel="alternate" hreflang="es" href="https://interiano17.github.io/portfolio/es/">
+    <link rel="alternate" hreflang="x-default" href="https://interiano17.github.io/portfolio/">
+
+    <!-- Link previews -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Pablo Interiano">
+    <meta property="og:title" content="Pablo Interiano — Desarrollador de Software Junior">
+    <meta property="og:description" content="Desarrollo web full stack con Laravel, Angular, Node.js, PHP y SQL.">
+    <meta property="og:url" content="https://interiano17.github.io/portfolio/es/">
+    <meta property="og:image" content="https://interiano17.github.io/portfolio/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="es_LA">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Pablo Interiano — Desarrollador de Software Junior">
+    <meta name="twitter:description" content="Desarrollo web full stack con Laravel, Angular, Node.js, PHP y SQL.">
+    <meta name="twitter:image" content="https://interiano17.github.io/portfolio/img/og.png">
+
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+
+    <!-- Runs before first paint: applies the saved theme and the preferred language. -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            try {
+                root.dataset.theme = localStorage.getItem("portfolio-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+                var stored = localStorage.getItem("portfolio-language");
+                var preferred = stored || ((navigator.language || "").slice(0, 2) === "es" ? "es" : "en");
+                if (preferred !== root.lang && (stored || root.lang === "en")) {
+                    location.replace((preferred === "es" ? "es/" : "../") + location.hash);
+                }
+            } catch (error) { /* storage can be unavailable; the default page still works */ }
+        })();
+    </script>
+
+    <!-- Self-hosted fonts -->
+    <link rel="preload" href="../fonts/instrument-sans-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/jetbrains-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../css/fonts.css">
+    <link rel="stylesheet" href="../css/style.css">
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Pablo Interiano","jobTitle":"Desarrollador de Software Junior","url":"https://interiano17.github.io/portfolio/es/","sameAs":["https://www.linkedin.com/in/pablo-interiano-6775442a5","https://github.com/Interiano17"],"address":{"@type":"PostalAddress","addressLocality":"Tegucigalpa","addressCountry":"HN"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Universidad Nacional Autónoma de Honduras"},"knowsAbout":["Laravel","Livewire","Angular","Node.js","Django","PHP","SQL Server","MySQL","REST APIs"]}</script>
+    <script type="application/json" id="i18n-data">{"paletteLabel":"Navegación rápida","palettePlaceholder":"Ve a una sección o ejecuta una acción…","paletteEmpty":"Sin resultados","paletteKey1":"↑↓ navegar","paletteKey2":"↵ elegir","paletteKey3":"esc cerrar","groupGo":"IR A","groupActions":"ACCIONES","cmdTheme":"Cambiar tema claro / oscuro","cmdLanguage":"Cambiar idioma a English","cmdCopyEmail":"Copiar correo","cmdCv":"Descargar CV (PDF)","cmdLinkedin":"Abrir LinkedIn","cmdGithub":"Abrir GitHub","emailCopied":"Correo copiado al portapapeles","copied":"Copiado ✓"}</script>
+    <script defer src="../js/i18n.js"></script>
+    <script defer src="../js/navigation.js"></script>
+    <script defer src="../js/dialogs.js"></script>
+    <script defer src="../js/motion.js"></script>
+    <script defer src="../js/main.js"></script>
+</head>
+<body>
+    <span class="scroll-sentinel" aria-hidden="true"></span>
+    <a href="#main-content" class="skip-link">Ir al contenido principal</a>
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <!-- ==========================================================================
+       NAVBAR
+       ========================================================================== -->
+    <header class="navbar" id="navbar">
+        <div class="container navbar-inner">
+            <!-- PERSONAL DATA: Logo -->
+            <a href="#hero" class="brand-logo" aria-label="Pablo Interiano Portfolio Home">
+                PI<span class="text-accent-dot">.</span>
+            </a>
+
+            <nav aria-label="Navegación principal">
+                <ul class="nav-links">
+                    <li><a href="#work" class="nav-link">Proyectos</a></li>
+                    <li><a href="#process" class="nav-link">Cómo trabajo</a></li>
+                    <li><a href="#experience" class="nav-link">Experiencia</a></li>
+                    <li><a href="#technologies" class="nav-link">Tecnologías</a></li>
+                    <li><a href="#about" class="nav-link">Perfil</a></li>
+                    <li><a href="#contact" class="nav-link">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="palette-trigger" id="palette-trigger" aria-haspopup="dialog" aria-label="Abrir navegación rápida"><kbd>Ctrl K</kbd></button>
+                <a class="lang-switch" href="../" hreflang="en" lang="en" data-lang="en" aria-label="Cambiar a inglés" title="Cambiar a inglés">EN</a>
+                <!-- Theme Switcher Button -->
+                <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema visual">
+                    <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
+                    <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+
+                <a href="https://www.linkedin.com/in/pablo-interiano-6775442a5" class="btn btn-secondary nav-linkedin" target="_blank" rel="noopener">LinkedIn ↗</a>
+
+                <button class="menu-toggle" id="menu-toggle" aria-label="Abrir o cerrar el menú de navegación" aria-expanded="false">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobile-nav" aria-hidden="true" inert>
+        <ul class="mobile-nav-links">
+            <li><a href="#work" class="mobile-nav-link">Proyectos</a></li>
+            <li><a href="#process" class="mobile-nav-link">Cómo trabajo</a></li>
+            <li><a href="#experience" class="mobile-nav-link">Experiencia</a></li>
+            <li><a href="#technologies" class="mobile-nav-link">Tecnologías</a></li>
+            <li><a href="#about" class="mobile-nav-link">Perfil</a></li>
+            <li><a href="#contact" class="mobile-nav-link">Contacto</a></li>
+        </ul>
+        <div class="mobile-nav-actions">
+            <a href="mailto:interianoppablo@gmail.com" class="btn btn-primary">Escríbeme ↗</a>
+        </div>
+    </div>
+
+    <main id="main-content">
+        <!-- ==========================================================================
+           01. HERO SECTION
+           ========================================================================== -->
+        <!-- PERSONAL DATA: Hero Section -->
+        <section class="hero" id="hero">
+            <svg class="art-layer hero-art" viewBox="0 0 1440 900" aria-hidden="true">
+                <path class="art-line art-line--wine" d="M-40 640C270 420 420 860 760 570S1160 210 1490 380"></path>
+                <path class="art-line art-line--taupe" d="M80 150C340 80 410 330 670 250S1090 80 1390 170"></path>
+                <circle class="art-ring art-ring--brass" cx="1120" cy="260" r="150"></circle>
+                <path class="art-arc art-line--wine" d="M1070 260a50 50 0 0 1 100 0"></path>
+                <circle class="art-node art-node--wine" cx="760" cy="570" r="5"></circle>
+                <circle class="art-node art-node--brass" cx="1120" cy="410" r="4"></circle>
+                <text class="art-coordinate" x="90" y="145">14° 04' N / TEGUCIGALPA, HN</text>
+            </svg>
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="status-dot"></span>
+                        <span>DESARROLLADOR DE SOFTWARE JUNIOR · DISPONIBLE PARA OPORTUNIDADES REMOTAS</span>
+                    </div>
+                    <h1 class="hero-title">
+                        PABLO<br>INTERIANO<span class="text-accent-dot">.</span>
+                    </h1>
+                    <p class="hero-headline">
+                        <span>Desarrollo aplicaciones web confiables para procesos organizacionales reales.</span>
+                    </p>
+                    <p class="hero-subline">
+                        Laravel · Angular · Node.js · SQL
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#work" class="btn btn-primary">Ver proyectos</a>
+                        <a href="https://www.linkedin.com/in/pablo-interiano-6775442a5" class="btn btn-secondary" target="_blank" rel="noopener">LinkedIn ↗</a>
+                    </div>
+                </div>
+
+                <figure class="hero-figure" id="hero-figure">
+                    <div class="figure-frame">
+                        <img src="../img/profile.jpg" alt="Pablo Interiano" width="560" height="747" decoding="async" onerror="this.closest('.hero-figure').classList.add('is-empty')">
+                    </div>
+                    <figcaption class="figure-caption">
+                        <span class="figure-ruler" aria-hidden="true"></span>
+                        <span class="figure-row"><span>FIG. 01 — PABLO INTERIANO</span><span>1:1</span></span>
+                        <span class="figure-row"><span>14° 04′ N · 87° 12′ W</span><span>TEGUCIGALPA, HN</span></span>
+                    </figcaption>
+                </figure>
+            </div>
+
+            <div class="scroll-indicator">
+                <span>DESPLAZAR</span>
+                <svg class="scroll-arrow" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"></path></svg>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           02. SELECTED WORK
+           ========================================================================== -->
+        <!-- PERSONAL DATA: Projects -->
+        <section class="section" id="work">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">02 / PROYECTOS SELECCIONADOS</span>
+                    <h2 class="section-title"><span>Proyectos seleccionados</span><span class="text-accent-dot">.</span></h2>
+                </div>
+
+                <div class="projects-stack">
+                    <!-- FEATURED PROJECT 01 -->
+                    <article class="project-card project-card--one">
+                        <span class="project-ghost" aria-hidden="true">01</span>
+                        <svg class="art-layer project-art project-art--one" viewBox="0 0 800 600" aria-hidden="true">
+                            <circle class="art-ring art-ring--light" cx="560" cy="280" r="210"></circle>
+                            <path class="art-line art-line--light" d="M80 400H710M560 70V510"></path>
+                            <path class="art-arc art-line--brass" d="M405 280a155 155 0 0 1 310 0"></path>
+                            <circle class="art-node art-node--brass" cx="715" cy="280" r="7"></circle>
+                        </svg>
+                        <div class="project-info">
+                            <div class="project-meta">
+                                <span class="project-number">01</span>
+                                <span>/ 2026</span>
+                                <span>· SISTEMA DE RECURSOS HUMANOS</span>
+                            </div>
+                            <h3 class="project-title">Sistema de Gestión de Recursos Humanos</h3>
+                            <p class="project-description">Plataforma interna de RR. HH. que respalda procesos de colaboradores, nómina, deducciones, impuesto sobre la renta hondureño, reportes y validación.</p>
+                            <button class="btn btn-secondary open-modal" data-project="01">Explorar caso de estudio ↗</button>
+                        </div>
+                        <aside class="plate" aria-label="Project 01 sheet">
+                            <div class="plate-head"><span><span>LÁMINA</span> 01</span><span>REV. 2026</span></div>
+                            <dl class="plate-spec">
+                                <div><dt>STACK</dt><dd>Laravel · Livewire · JavaScript · SQL</dd></div>
+                                <div><dt>ROL</dt><dd>Full-stack · Nómina y reportes</dd></div>
+                                <div><dt>ESTADO</dt><dd>Sistema interno</dd></div>
+                            </dl>
+                            <p class="plate-fact"><span>DATO CLAVE</span><span>Impuesto sobre la renta hondureño y deducciones de nómina, con control de registros duplicados</span></p>
+                        </aside>
+                    </article>
+
+                    <!-- PROJECTS 02–04: compact expandable index -->
+                    <div class="project-index">
+                        <p class="rows-label"><span>MÁS PROYECTOS</span> / 03</p>
+                        <details class="project-row" name="projects">
+                            <summary>
+                                <span class="row-num">02</span>
+                                <span class="row-title">Plataforma de Gestión de Investigación SICIHT</span>
+                                <span class="row-stack">Angular · Node.js · SQL Server</span>
+                                <span class="row-year">2025–2026</span>
+                                <span class="row-toggle" aria-hidden="true"></span>
+                            </summary>
+                            <div class="row-body">
+                                <div class="row-info">
+                                    <p class="project-description">Plataforma universitaria para registro de proyectos, solicitudes, resultados esperados, repositorios de archivos, notificaciones y procesos administrativos de investigación.</p>
+                                    <button class="btn btn-secondary open-modal" data-project="02">Explorar caso de estudio ↗</button>
+                                </div>
+                                <aside class="plate" aria-label="Project 02 sheet">
+                            <div class="plate-head"><span><span>LÁMINA</span> 02</span><span>REV. 2025–26</span></div>
+                            <dl class="plate-spec">
+                                <div><dt>STACK</dt><dd>Angular · Node.js · Express · SQL Server</dd></div>
+                                <div><dt>ROL</dt><dd>Full-stack · Base de datos y flujos administrativos</dd></div>
+                                <div><dt>ESTADO</dt><dd>Plataforma universitaria</dd></div>
+                            </dl>
+                            <p class="plate-fact"><span>DATO CLAVE</span><span>Tablas, procedimientos almacenados y repositorio de archivos detrás de cada solicitud</span></p>
+                        </aside>
+                            </div>
+                        </details>
+                        <details class="project-row" name="projects">
+                            <summary>
+                                <span class="row-num">03</span>
+                                <span class="row-title">Plataforma de Vinculación Universitaria de la UNAH</span>
+                                <span class="row-stack">Next.js · React</span>
+                                <span class="row-year">2025</span>
+                                <span class="row-toggle" aria-hidden="true"></span>
+                            </summary>
+                            <div class="row-body">
+                                <div class="row-info">
+                                    <p class="project-description">Plataforma universitaria en producción para la oferta, registro y validación de cursos completados y microcredenciales.</p>
+                                    <button class="btn btn-secondary open-modal" data-project="03">Explorar caso de estudio ↗</button>
+                                </div>
+                                <aside class="plate" aria-label="Project 03 sheet">
+                            <div class="plate-head"><span><span>LÁMINA</span> 03</span><span>REV. 2025</span></div>
+                            <dl class="plate-spec">
+                                <div><dt>STACK</dt><dd>Next.js · React · Responsive UI</dd></div>
+                                <div><dt>ROL</dt><dd>Frontend · Interfaces responsivas</dd></div>
+                                <div><dt>ESTADO</dt><dd>En producción</dd></div>
+                            </dl>
+                            <p class="plate-fact"><span>DATO CLAVE</span><span>Validación de cursos completados que alimenta los procesos de microcredenciales</span></p>
+                        </aside>
+                            </div>
+                        </details>
+                        <details class="project-row" name="projects">
+                            <summary>
+                                <span class="row-num">04</span>
+                                <span class="row-title">Mesa de Servicio Interna</span>
+                                <span class="row-stack">Django · Python · SQL</span>
+                                <span class="row-year">2026</span>
+                                <span class="row-toggle" aria-hidden="true"></span>
+                            </summary>
+                            <div class="row-body">
+                                <div class="row-info">
+                                    <p class="project-description">Sistema interno de tickets que centraliza el registro, la asignación, el seguimiento y la resolución de solicitudes de soporte técnico.</p>
+                                    <button class="btn btn-secondary open-modal" data-project="04">Explorar caso de estudio ↗</button>
+                                </div>
+                                <aside class="plate" aria-label="Project 04 sheet">
+                            <div class="plate-head"><span><span>LÁMINA</span> 04</span><span>REV. 2026</span></div>
+                            <dl class="plate-spec">
+                                <div><dt>STACK</dt><dd>Django · Python · SQL</dd></div>
+                                <div><dt>ROL</dt><dd>Full-stack · Flujos de soporte</dd></div>
+                                <div><dt>ESTADO</dt><dd>Sistema interno</dd></div>
+                            </dl>
+                            <p class="plate-fact"><span>DATO CLAVE</span><span>Registro, asignación, seguimiento y resolución en una sola cola</span></p>
+                        </aside>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           03. HOW I BUILD
+           ========================================================================== -->
+        <section class="section" id="process">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">03 / CÓMO TRABAJO</span>
+                    <h2 class="section-title"><span>Cómo trabajo</span><span class="text-accent-dot">.</span></h2>
+                </div>
+
+                <div class="process-grid">
+                    <div class="process-card">
+                        <span class="process-num">01</span>
+                        <h3 class="process-title">ENTENDER</h3>
+                        <p class="process-desc">Antes de elegir el stack, mapeo el proceso y sus reglas con quienes lo operan. En nómina, eso significó entender primero las reglas del impuesto y sus casos límite.</p>
+                    </div>
+                    <div class="process-card">
+                        <span class="process-num">02</span>
+                        <h3 class="process-title">CONSTRUIR</h3>
+                        <p class="process-desc">Las reglas de negocio viven en un solo lugar, con validación y controles de duplicados antes de guardar los datos, para que se pueda confiar en un reporte.</p>
+                    </div>
+                    <div class="process-card">
+                        <span class="process-num">03</span>
+                        <h3 class="process-title">ENTREGAR</h3>
+                        <p class="process-desc">Los cambios de frontend, backend y base de datos se entregan juntos mediante Git y GitLab, para que las capas no se desalineen.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           04. EXPERIENCE
+           ========================================================================== -->
+        <!-- PERSONAL DATA: Experience Timeline -->
+        <section class="section" id="experience">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">04 / EXPERIENCIA</span>
+                    <h2 class="section-title"><span>Experiencia</span><span class="text-accent-dot">.</span></h2>
+                </div>
+
+                <div class="timeline">
+                    <!-- Item 1 -->
+                    <div class="timeline-item">
+                        <div class="timeline-year">2026</div>
+                        <div class="timeline-content">
+                            <h3 class="timeline-role">Practicante de Desarrollo de Software</h3>
+                            <div class="timeline-company">Fundación COVELO · Tegucigalpa, Honduras · jun 2026 – actualidad</div>
+                            <ul class="timeline-bullets">
+                                <li>Desarrollo de un sistema interno de gestión de tickets de mesa de servicio con Django y Python para solicitudes de soporte técnico.</li>
+                                <li>Desarrollé funcionalidades de gestión de Recursos Humanos con Laravel, Livewire, JavaScript y SQL para procesos de colaboradores, nómina y reportes.</li>
+                                <li>Implementé deducciones de nómina y cálculos del impuesto sobre la renta de Honduras con validación y controles para evitar registros duplicados.</li>
+                                <li>Desarrollé filtros y exportaciones de reportes, además de componentes responsivos de WordPress y optimizaciones para el sitio en producción.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="timeline-item">
+                        <div class="timeline-year">2025</div>
+                        <div class="timeline-content">
+                            <h3 class="timeline-role">Practicante de Desarrollo Full Stack</h3>
+                            <div class="timeline-company">SICIHT UNAH · Tegucigalpa, Honduras · nov 2025 – mar 2026</div>
+                            <ul class="timeline-bullets">
+                                <li>Desarrollé y mantuve funcionalidades de gestión de investigación universitaria con Angular, Node.js, Express y SQL Server.</li>
+                                <li>Creé tablas, procedimientos almacenados y consultas para registros, solicitudes, repositorios y notificaciones.</li>
+                                <li>Implementé cambios coordinados en frontend, backend y base de datos para procesos administrativos mediante Git y GitLab.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="timeline-item">
+                        <div class="timeline-year">2025</div>
+                        <div class="timeline-content">
+                            <h3 class="timeline-role">Desarrollador Frontend</h3>
+                            <div class="timeline-company">Plataforma de Vinculación Universitaria de la UNAH · 2025</div>
+                            <ul class="timeline-bullets">
+                                <li>Desarrollé interfaces responsivas en producción con Next.js para flujos de registro y validación de cursos.</li>
+                                <li>Respaldé la oferta de cursos, la validación de cursos completados y los procesos de microcredenciales.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           05. TECHNOLOGIES
+           ========================================================================== -->
+        <!-- PERSONAL DATA: Technologies -->
+        <section class="section" id="technologies">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">05 / TECNOLOGÍAS</span>
+                    <h2 class="section-title"><span>Herramientas con las que trabajo</span><span class="text-accent-dot">.</span></h2>
+                </div>
+                <svg class="art-layer tech-art" viewBox="0 0 600 460" aria-hidden="true">
+                    <path class="art-line art-line--wine" d="M40 330C140 220 210 410 315 300S450 180 560 250"></path>
+                    <path class="art-line art-line--brass" d="M40 100H560M40 150H560M40 200H560"></path>
+                    <circle class="art-node art-node--sage" cx="315" cy="300" r="8"></circle>
+                    <circle class="art-node art-node--brass" cx="450" cy="180" r="5"></circle>
+                    <text class="art-coordinate" x="42" y="80">HERRAMIENTAS / MAPA DE SEÑALES</text>
+                </svg>
+
+                <p class="tech-legend" aria-hidden="true">
+                    <span class="lv lv--prod"><i></i><span>En trabajo de producción</span></span>
+                    <span class="lv lv--study"><i></i><span>En aprendizaje / proyectos personales</span></span>
+                </p>
+
+                <div class="tech-grid">
+                    <div>
+                        <h3 class="tech-category-title">Frontend</h3>
+                        <ul class="tech-list">
+                            <li class="tech-item" data-level="prod"><span class="tech-name">Angular</span><span class="tech-level"><span>PROD</span></span></li>
+                            <li class="tech-item" data-level="prod"><span class="tech-name">React / Next.js</span><span class="tech-level"><span>PROD</span></span></li>
+                            <li class="tech-item" data-level="prod"><span class="tech-name">JavaScript / TypeScript</span><span class="tech-level"><span>PROD</span></span></li>
+                            <li class="tech-item" data-level="prod"><span class="tech-name">HTML5 / CSS3</span><span class="tech-level"><span>PROD</span></span></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="tech-category-title">Backend</h3>
+                        <ul class="tech-list">
+                            <li class="tech-item" data-level="prod"><span class="tech-name">Laravel / Livewire / PHP</span><span class="tech-level"><span>PROD</span></span></li>
+                            <li class="tech-item" data-level="prod"><span class="tech-name">Node.js / Express</span><span class="tech-level"><span>PROD</span></span></li>
+                            <li class="tech-item" data-level="prod"><span class="tech-name">Django / Python</span><span class="tech-level"><span>PROD</span></span></li>
+                            <li class="tech-item" data-level="prod"><span class="tech-name">REST APIs</span><span class="tech-level"><span>PROD</span></span></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="tech-category-title">Datos</h3>
+                        <ul class="tech-list">
+                            <li class="tech-item" data-level="prod"><span class="tech-name">SQL Server</span><span class="tech-level"><span>PROD</span></span></li>
+                            <li class="tech-item" data-level="prod"><span class="tech-name"><span>Procedimientos almacenados</span></span><span class="tech-level"><span>PROD</span></span></li>
+                            <li class="tech-item" data-level="study"><span class="tech-name">MySQL</span><span class="tech-level"><span>ESTUDIO</span></span></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="tech-category-title">Herramientas</h3>
+                        <ul class="tech-list">
+                            <li class="tech-item" data-level="prod"><span class="tech-name">Git / GitLab</span><span class="tech-level"><span>PROD</span></span></li>
+                            <li class="tech-item" data-level="study"><span class="tech-name">Docker</span><span class="tech-level"><span>ESTUDIO</span></span></li>
+                            <li class="tech-item" data-level="study"><span class="tech-name">Linux / Bash</span><span class="tech-level"><span>ESTUDIO</span></span></li>
+                            <li class="tech-item" data-level="study"><span class="tech-name">Scrum</span><span class="tech-level"><span>ESTUDIO</span></span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           06. ABOUT
+           ========================================================================== -->
+        <!-- PERSONAL DATA: About -->
+        <section class="section" id="about">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">06 / PERFIL</span>
+                    <h2 class="section-title"><span>Detrás del código</span><span class="text-accent-dot">.</span></h2>
+                </div>
+                <svg class="art-layer about-art" viewBox="0 0 650 620" aria-hidden="true">
+                    <path class="art-shape art-shape--wine" d="M150 110C260 15 490 80 500 230S375 420 470 530 210 650 120 480 45 200 150 110Z"></path>
+                    <path class="art-line art-line--sage" d="M110 430C220 300 310 560 500 330"></path>
+                    <circle class="art-ring art-ring--brass" cx="410" cy="210" r="94"></circle>
+                    <circle class="art-node art-node--brass" cx="500" cy="330" r="7"></circle>
+                </svg>
+
+                <div class="about-layout">
+                    <div>
+                        <p class="about-text">Estudiante de Ingeniería en Sistemas con experiencia práctica en el desarrollo y mantenimiento de aplicaciones web con Laravel, Livewire, Angular, Node.js, PHP y SQL. Convierto requerimientos organizacionales en soluciones de software confiables mediante lógica de negocio, APIs REST, desarrollo de bases de datos, interfaces responsivas y trabajo en producción.</p>
+
+                        <div class="about-meta-grid">
+                            <div>
+                                <div class="meta-label">Ubicación</div>
+                                <div class="meta-value">Tegucigalpa, Honduras</div>
+                            </div>
+                            <div>
+                                <div class="meta-label">Idiomas</div>
+                                <div class="meta-value">Español · Inglés B2 · Francés A2</div>
+                            </div>
+                            <div>
+                                <div class="meta-label">Enfoque</div>
+                                <div class="meta-value">Desarrollo Web Full Stack</div>
+                            </div>
+                            <div>
+                                <div class="meta-label">Estado</div>
+                                <div class="meta-value">Disponible para oportunidades remotas</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="off-keyboard-title">EDUCACIÓN Y CERTIFICACIÓN</h3>
+                        <div class="off-keyboard-cards">
+                            <div class="interest-card">
+                                <span class="interest-name">UNAH · Ingeniería en Sistemas</span>
+                                <span class="interest-detail">2021 – Graduación prevista mar 2027</span>
+                            </div>
+                            <div class="interest-card">
+                                <span class="interest-name">Desarrollo Front-End</span>
+                                <span class="interest-detail">CADERH · 2022 – 2023</span>
+                            </div>
+                            <div class="interest-card">
+                                <span class="interest-name">Metropolitan School</span>
+                                <span class="interest-detail">Programa bilingüe · 2021</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           07. CONTACT / FOOTER
+           ========================================================================== -->
+        <!-- PERSONAL DATA: Contact Footer -->
+        <section class="section contact-section" id="contact">
+            <div class="container">
+                <svg class="art-layer contact-art" viewBox="0 0 1300 850" aria-hidden="true">
+                    <circle class="art-shape art-shape--wine" cx="1060" cy="260" r="240"></circle>
+                    <circle class="art-ring art-ring--brass" cx="1060" cy="260" r="310"></circle>
+                    <path class="art-line art-line--sage" d="M630 660H1220"></path>
+                    <circle class="art-node art-node--wine" cx="1220" cy="660" r="8"></circle>
+                    <text class="art-pi" x="975" y="330">PI.</text>
+                </svg>
+                <span class="section-label">07 / CONTACTO</span>
+                <h2 class="contact-heading">
+                    <span class="contact-word">CONSTRUYAMOS</span>
+                    <span class="contact-word">ALGO</span>
+                    <span class="contact-word contact-word--accent"><span>ÚTIL</span><span class="brand-dot">.</span></span>
+                </h2>
+                <p class="contact-sub">¿Tienes una oportunidad de desarrollo de software junior, una aplicación web o un proceso organizacional que pueda mejorar? Hablemos.</p>
+
+                <div class="contact-links">
+                    <a href="mailto:interianoppablo@gmail.com"><span>Correo</span> <span>interianoppablo@gmail.com ↗</span></a>
+                    <a href="tel:+50498338468"><span>Teléfono</span> <span>+504 9833-8468 ↗</span></a>
+                    <a href="https://www.linkedin.com/in/pablo-interiano-6775442a5" target="_blank" rel="noopener">LinkedIn <span>Conectar ↗</span></a>
+                    <a href="https://github.com/Interiano17" target="_blank" rel="noopener">GitHub <span>Ver código ↗</span></a>
+                </div>
+
+                <button class="btn btn-secondary copy-email" id="copy-email" type="button" data-email="interianoppablo@gmail.com" data-label="Copiar correo">Copiar correo</button>
+
+                <div class="footer-bottom">
+                    <div>© 2026 Pablo Interiano. Todos los derechos reservados.</div>
+                    <div class="footer-hint"><kbd>/</kbd> <span>navegación rápida</span></div>
+                    <div>Creado con HTML, CSS y JavaScript</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Lightbox -->
+    <dialog class="modal" id="modal" aria-labelledby="modal-title">
+        <div class="modal-container">
+            <button class="modal-close" id="modal-close" aria-label="Cerrar modal">✕</button>
+            <h3 class="project-title" id="modal-title">Resumen del caso de estudio</h3>
+            <div class="case" data-case="01" hidden="">
+                <p class="case-kicker">FLUJO DE NÓMINA</p>
+                <ol class="flow">
+                    <li><span>Colaborador</span></li>
+                    <li><span>Nómina</span></li>
+                    <li><span>Deducciones</span></li>
+                    <li><span>Impuesto sobre la renta</span></li>
+                    <li><span>Validación</span></li>
+                    <li><span>Reporte / exportación</span></li>
+                </ol>
+                <p class="case-note">Los controles de registros duplicados se ejecutan en la validación, antes de que algo llegue a un reporte.</p>
+                <p class="case-kicker case-kicker--scope">LO QUE CONSTRUÍ</p>
+                <ul class="case-scope">
+                    <li>Deducciones de nómina y cálculos del impuesto sobre la renta de Honduras, con validación y controles contra registros duplicados.</li>
+                    <li>Funcionalidades de colaboradores, nómina y reportes con Laravel, Livewire, JavaScript y SQL.</li>
+                    <li>Filtros y exportaciones de reportes.</li>
+                </ul>
+            </div>
+            <div class="case" data-case="02" hidden="">
+                <p class="case-kicker">MÓDULOS DEL SISTEMA</p>
+                <ol class="flow">
+                    <li><span>Registro de proyecto</span></li>
+                    <li><span>Solicitudes</span></li>
+                    <li><span>Resultados esperados</span></li>
+                    <li><span>Repositorio de archivos</span></li>
+                    <li><span>Notificaciones</span></li>
+                </ol>
+                <p class="case-note">Tablas, procedimientos almacenados y consultas respaldan cada módulo.</p>
+                <p class="case-kicker case-kicker--scope">LO QUE CONSTRUÍ</p>
+                <ul class="case-scope">
+                    <li>Funcionalidades de gestión de investigación con Angular, Node.js, Express y SQL Server.</li>
+                    <li>Tablas, procedimientos almacenados y consultas para registros, solicitudes, repositorios y notificaciones.</li>
+                    <li>Cambios coordinados de frontend, backend y base de datos entregados con Git y GitLab.</li>
+                </ul>
+            </div>
+            <div class="case" data-case="03" hidden="">
+                <p class="case-kicker">FLUJO DE CURSOS</p>
+                <ol class="flow">
+                    <li><span>Oferta de cursos</span></li>
+                    <li><span>Registro</span></li>
+                    <li><span>Validación de cursos completados</span></li>
+                    <li><span>Microcredencial</span></li>
+                </ol>
+                <p class="case-note">Plataforma en producción; interfaces responsivas con Next.js en cada paso.</p>
+                <p class="case-kicker case-kicker--scope">LO QUE CONSTRUÍ</p>
+                <ul class="case-scope">
+                    <li>Interfaces responsivas en producción con Next.js para el registro y la validación de cursos.</li>
+                    <li>Soporte para la oferta de cursos, la validación de cursos completados y los procesos de microcredenciales.</li>
+                </ul>
+            </div>
+            <div class="case" data-case="04" hidden="">
+                <p class="case-kicker">CICLO DEL TICKET</p>
+                <ol class="flow">
+                    <li><span>Registro</span></li>
+                    <li><span>Asignación</span></li>
+                    <li><span>Seguimiento</span></li>
+                    <li><span>Resolución</span></li>
+                </ol>
+                <p class="case-note">Una sola cola para cada solicitud de soporte técnico.</p>
+                <p class="case-kicker case-kicker--scope">LO QUE CONSTRUÍ</p>
+                <ul class="case-scope">
+                    <li>Sistema interno de tickets construido con Django y Python.</li>
+                    <li>Cubre el registro, la asignación, el seguimiento y la resolución de solicitudes de soporte técnico.</li>
+                </ul>
+            </div>
+            <p class="case-ask" id="modal-body">¿Quieres el detalle completo — restricciones, decisiones y resultados? <a href='mailto:interianoppablo@gmail.com'>Pídemelo</a>.</p>
+        </div>
+    </dialog>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
