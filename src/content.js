@@ -229,15 +229,15 @@ module.exports = {
         es: "Practicante de Desarrollo de Software",
     },
     coveloCompany: {
-        en: "Fundación COVELO · Tegucigalpa, Honduras · Jun 2026 – Present",
-        es: "Fundación COVELO · Tegucigalpa, Honduras · jun 2026 – actualidad",
+        en: "Fundación COVELO · Tegucigalpa, Honduras · Jun 2026 – Oct 2026",
+        es: "Fundación COVELO · Tegucigalpa, Honduras · jun 2026 – oct 2026",
     },
     coveloOne: {
-        en: "Developing an internal Service Desk ticketing system with Django and Python for technical support workflows.",
-        es: "Desarrollo de un sistema interno de gestión de tickets de mesa de servicio con Django y Python para solicitudes de soporte técnico.",
+        en: "Developed an internal Service Desk ticketing system with Django and Python for technical support workflows.",
+        es: "Desarrollé un sistema interno de gestión de tickets de mesa de servicio con Django y Python para solicitudes de soporte técnico.",
     },
     coveloTwo: {
-        en: "Building HR management features with Laravel, Livewire, JavaScript, and SQL for employee, payroll, and reporting processes.",
+        en: "Built HR management features with Laravel, Livewire, JavaScript, and SQL for employee, payroll, and reporting processes.",
         es: "Desarrollé funcionalidades de gestión de Recursos Humanos con Laravel, Livewire, JavaScript y SQL para procesos de colaboradores, nómina y reportes.",
     },
     coveloThree: {
